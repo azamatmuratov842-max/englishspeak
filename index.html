@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sharapat English — Платформа изучения английского</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --p:#0d7b83;--s:#06b6d4;--a:#14b8a6;
+  --bg:#f0f6f7;--card:#ffffff;--text:#0f172a;--muted:#64748b;
+  --border:#e2e8f0;--sidebar:250px;--nav:64px;
+  --r:14px;--r2:22px;
+  --shadow:0 4px 24px rgba(13,123,131,.10);
+}
+.dark{
+  --bg:#0f172a;--card:#1e293b;--text:#f1f5f9;--muted:#94a3b8;
+  --border:#334155;--shadow:0 4px 32px rgba(0,0,0,.5);
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;transition:background .3s,color .3s;overflow:hidden}
+h1,h2,h3,.logo,.section-title,.stat-val,.course-title,.lesson-title,.level-title,.card-word,.plan-price,.cert-title,.lb-xp,.profile-name{font-family:'Syne',sans-serif}
+
+/* ─── LAYOUT ─── */
+.app{display:flex;height:100vh;overflow:hidden}
+.sidebar{width:var(--sidebar);background:var(--card);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow-y:auto;flex-shrink:0;transition:all .3s}
+.main{flex:1;overflow-y:auto;display:flex;flex-direction:column;min-width:0}
+.topbar{height:var(--nav);background:var(--card);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 24px;gap:14px;flex-shrink:0;position:sticky;top:0;z-index:50}
+.content{padding:24px;flex:1}
+
+/* ─── SIDEBAR ─── */
+.logo-area{padding:18px 18px 10px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border);margin-bottom:6px}
+.logo-icon{width:38px;height:38px;background:linear-gradient(135deg,var(--p),var(--s));border-radius:11px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:19px;font-weight:800;font-family:'Syne',sans-serif;flex-shrink:0}
+.logo-text{font-size:15px;font-weight:800;color:var(--text);line-height:1.2}
+.logo-sub{font-size:11px;color:var(--muted);font-weight:400}
+.nav-section{padding:10px 16px 4px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted)}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 12px;margin:1px 8px;border-radius:12px;cursor:pointer;font-size:13.5px;font-weight:500;color:var(--muted);transition:all .18s;position:relative;user-select:none}
+.nav-item:hover{background:var(--bg);color:var(--text)}
+.nav-item.active{background:linear-gradient(135deg,rgba(13,123,131,.13),rgba(6,182,212,.07));color:var(--p);font-weight:600}
+.nav-item.active::before{content:'';position:absolute;left:0;top:22%;height:56%;width:3px;background:var(--p);border-radius:0 3px 3px 0}
+.nav-icon{font-size:17px;width:22px;text-align:center;flex-shrink:0}
+.nav-badge{margin-left:auto;background:var(--p);color:#fff;font-size:10px;padding:2px 7px;border-radius:20px;font-weight:700}
+.nav-badge.gold{background:linear-gradient(135deg,#f59e0b,#d97706)}
+.sidebar-bottom{margin-top:auto;padding:12px;border-top:1px solid var(--border)}
+.xp-mini{background:var(--bg);border-radius:var(--r);padding:12px;margin-bottom:8px}
+.xp-mini-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.xp-mini-label{font-size:12px;color:var(--muted);font-weight:500}
+.xp-mini-val{font-size:12px;font-weight:700;color:var(--p)}
+.xp-bar{height:6px;background:var(--border);border-radius:6px;overflow:hidden}
+.xp-fill{height:100%;background:linear-gradient(90deg,var(--p),var(--s));border-radius:6px;transition:width .6s}
+.premium-btn{display:flex;align-items:center;justify-content:center;gap:6px;padding:10px;border-radius:12px;background:linear-gradient(135deg,rgba(13,123,131,.1),rgba(6,182,212,.07));color:var(--p);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;border:1px solid rgba(13,123,131,.2)}
+.premium-btn:hover{background:linear-gradient(135deg,rgba(13,123,131,.18),rgba(6,182,212,.12))}
+
+/* ─── TOPBAR ─── */
+.search-box{display:flex;align-items:center;gap:8px;background:var(--bg);border:1.5px solid var(--border);border-radius:var(--r);padding:8px 14px;flex:1;max-width:380px;transition:border-color .2s}
+.search-box:focus-within{border-color:var(--p)}
+.search-box input{border:none;background:none;font-size:13.5px;color:var(--text);font-family:'DM Sans',sans-serif;width:100%;outline:none}
+.search-box input::placeholder{color:var(--muted)}
+.topbar-right{display:flex;align-items:center;gap:8px;margin-left:auto}
+.streak-badge{display:flex;align-items:center;gap:5px;background:linear-gradient(135deg,#fff7ed,#fef3c7);border:1px solid #fde68a;border-radius:20px;padding:5px 13px;font-size:13px;font-weight:700;color:#92400e;cursor:default}
+.dark .streak-badge{background:linear-gradient(135deg,#451a03,#78350f);border-color:#92400e;color:#fbbf24}
+.icon-btn{width:36px;height:36px;border-radius:10px;border:1px solid var(--border);background:var(--card);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;transition:all .2s;color:var(--muted);flex-shrink:0}
+.icon-btn:hover{background:var(--bg);color:var(--text);transform:scale(1.05)}
+.avatar-btn{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--s));display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#fff;cursor:pointer;border:2px solid transparent;transition:all .2s;font-family:'Syne',sans-serif;flex-shrink:0}
+.avatar-btn:hover{border-color:var(--p);transform:scale(1.05)}
+
+/* ─── BUTTONS ─── */
+.btn{padding:9px 18px;border-radius:var(--r);font-size:13.5px;font-weight:600;cursor:pointer;border:none;transition:all .2s;font-family:'DM Sans',sans-serif;display:inline-flex;align-items:center;gap:6px}
+.btn:active{transform:scale(.97)}
+.btn-white{background:#fff;color:var(--p)}
+.btn-white:hover{background:#f0fffe;transform:translateY(-1px)}
+.btn-outline-white{background:rgba(255,255,255,.15);color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+.btn-outline-white:hover{background:rgba(255,255,255,.25)}
+.btn-primary{background:linear-gradient(135deg,var(--p),var(--s));color:#fff;box-shadow:0 2px 12px rgba(13,123,131,.2)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(13,123,131,.35)}
+.btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--border)}
+.btn-ghost:hover{background:var(--bg);color:var(--text)}
+.btn-danger{background:#fee2e2;color:#dc2626;border:none}
+.btn-danger:hover{background:#fecaca}
+
+/* ─── HERO BANNER ─── */
+.hero-banner{background:linear-gradient(135deg,var(--p) 0%,#0a9aa3 40%,var(--s) 75%,var(--a) 100%);border-radius:var(--r2);padding:30px 32px;color:#fff;margin-bottom:24px;position:relative;overflow:hidden}
+.hero-banner::before{content:'';position:absolute;right:-40px;top:-40px;width:220px;height:220px;background:rgba(255,255,255,.07);border-radius:50%;pointer-events:none}
+.hero-banner::after{content:'';position:absolute;right:80px;bottom:-50px;width:140px;height:140px;background:rgba(255,255,255,.05);border-radius:50%;pointer-events:none}
+.hero-title{font-size:23px;font-weight:800;margin-bottom:5px;position:relative;z-index:1}
+.hero-sub{font-size:14px;opacity:.88;margin-bottom:22px;position:relative;z-index:1}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
+
+/* ─── STATS GRID ─── */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:18px 20px;transition:all .2s;cursor:default}
+.stat-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.stat-icon{width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:21px;margin-bottom:11px}
+.stat-val{font-size:27px;font-weight:800;color:var(--text);line-height:1}
+.stat-label{font-size:12.5px;color:var(--muted);margin-top:3px}
+.stat-delta{font-size:11.5px;font-weight:600;margin-top:6px}
+.green{color:#10b981}.red{color:#ef4444}.amber{color:#f59e0b}
+
+/* ─── SECTION HEAD ─── */
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.section-title{font-size:16px;font-weight:700}
+.see-all{font-size:13px;color:var(--p);cursor:pointer;font-weight:600}
+.see-all:hover{text-decoration:underline}
+
+/* ─── COURSE CARDS ─── */
+.courses-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px}
+.course-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;cursor:pointer;transition:all .2s}
+.course-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.course-thumb{height:110px;display:flex;align-items:center;justify-content:center;font-size:44px}
+.course-body{padding:14px 16px}
+.course-tag{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--p);background:rgba(13,123,131,.1);padding:2px 9px;border-radius:20px;display:inline-block;margin-bottom:7px}
+.course-title{font-size:14px;font-weight:700;margin-bottom:4px;line-height:1.3}
+.course-meta{font-size:12px;color:var(--muted)}
+.prog-bar{height:5px;background:var(--border);border-radius:5px;overflow:hidden;margin-top:5px}
+.prog-fill{height:100%;border-radius:5px;background:linear-gradient(90deg,var(--p),var(--s));transition:width .6s}
+
+/* ─── LESSON LIST ─── */
+.lesson-list{display:flex;flex-direction:column;gap:10px;margin-bottom:24px}
+.lesson-item{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:14px 18px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:all .2s}
+.lesson-item:hover{transform:translateX(4px);box-shadow:var(--shadow);border-color:rgba(13,123,131,.3)}
+.lesson-num{width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;flex-shrink:0}
+.lesson-info{flex:1;min-width:0}
+.lesson-title{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lesson-sub{font-size:12px;color:var(--muted);margin-top:2px}
+.lesson-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.xp-chip{font-size:11px;font-weight:700;background:linear-gradient(135deg,#fef3c7,#fde68a);color:#92400e;padding:3px 9px;border-radius:20px}
+.dark .xp-chip{background:linear-gradient(135deg,#451a03,#78350f);color:#fbbf24}
+.check-icon{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.done{background:rgba(16,185,129,.12);color:#10b981}
+.todo{background:rgba(6,182,212,.1);color:var(--s)}
+.lock{background:rgba(100,116,139,.1);color:var(--muted)}
+
+/* ─── TABS ─── */
+.tabs{display:flex;gap:4px;background:var(--bg);border-radius:var(--r);padding:4px;margin-bottom:20px;border:1px solid var(--border);flex-wrap:wrap}
+.tab{flex:1;padding:8px 10px;text-align:center;border-radius:10px;cursor:pointer;font-size:13px;font-weight:500;color:var(--muted);transition:all .2s;white-space:nowrap}
+.tab.active{background:var(--card);color:var(--text);font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+
+/* ─── AI CHAT ─── */
+.chat-container{display:flex;flex-direction:column;height:calc(100vh - var(--nav) - 48px);background:var(--card);border-radius:var(--r2);border:1px solid var(--border);overflow:hidden}
+.chat-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;flex-shrink:0}
+.ai-avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--s));display:flex;align-items:center;justify-content:center;font-size:23px;flex-shrink:0}
+.ai-status{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.dot-green{width:8px;height:8px;border-radius:50%;background:#10b981;flex-shrink:0;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.chat-messages{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px}
+.msg{max-width:82%;display:flex;gap:10px}
+.msg.user{flex-direction:row-reverse;align-self:flex-end}
+.msg-bubble{padding:12px 16px;border-radius:18px;font-size:14px;line-height:1.65}
+.msg.ai .msg-bubble{background:var(--bg);border:1px solid var(--border);border-radius:4px 18px 18px 18px;color:var(--text)}
+.msg.user .msg-bubble{background:linear-gradient(135deg,var(--p),var(--s));color:#fff;border-radius:18px 4px 18px 18px}
+.msg-avatar{width:34px;height:34px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:15px}
+.msg.ai .msg-avatar{background:linear-gradient(135deg,var(--p),var(--s));color:#fff}
+.msg.user .msg-avatar{background:var(--bg);border:1px solid var(--border);color:var(--text);font-weight:700}
+.chat-input-area{padding:14px 20px;border-top:1px solid var(--border);flex-shrink:0}
+.chat-suggestions{display:flex;gap:7px;margin-bottom:10px;flex-wrap:wrap}
+.suggestion{font-size:12px;padding:5px 12px;border-radius:20px;border:1px solid var(--border);background:var(--bg);cursor:pointer;color:var(--muted);transition:all .2s}
+.suggestion:hover{border-color:var(--p);color:var(--p);background:rgba(13,123,131,.05)}
+.chat-input-row{display:flex;gap:10px}
+.chat-input-row input{flex:1;background:var(--bg);border:1.5px solid var(--border);border-radius:var(--r);padding:10px 16px;font-size:14px;font-family:'DM Sans',sans-serif;color:var(--text);outline:none;transition:border-color .2s}
+.chat-input-row input:focus{border-color:var(--p)}
+.send-btn{width:44px;height:44px;border-radius:var(--r);background:linear-gradient(135deg,var(--p),var(--s));border:none;color:#fff;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0}
+.send-btn:hover{transform:scale(1.07);box-shadow:0 4px 14px rgba(13,123,131,.35)}
+.typing-indicator{display:flex;align-items:center;gap:5px;padding:12px 16px;background:var(--bg);border-radius:4px 18px 18px 18px;border:1px solid var(--border)}
+.typing-dot{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:bounce .9s infinite}
+.typing-dot:nth-child(2){animation-delay:.2s}
+.typing-dot:nth-child(3){animation-delay:.4s}
+@keyframes bounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-7px)}}
+
+/* ─── FLASHCARDS ─── */
+.flashcard-scene{perspective:900px;width:100%;max-width:440px;margin:0 auto 24px;height:250px;cursor:pointer}
+.flashcard{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.4,0,.2,1)}
+.flashcard.flipped{transform:rotateY(180deg)}
+.card-face{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:var(--r2);display:flex;align-items:center;justify-content:center;flex-direction:column;padding:30px;text-align:center}
+.card-front{background:linear-gradient(135deg,var(--p),var(--s),-var(--a));color:#fff}
+.card-back{background:var(--card);border:2px solid var(--p);transform:rotateY(180deg);color:var(--text)}
+.card-word{font-size:34px;font-weight:800;margin-bottom:8px}
+.card-hint{font-size:13px;opacity:.7}
+.card-trans{font-size:22px;font-weight:700;color:var(--p);margin-bottom:8px}
+.card-example{font-size:13px;color:var(--muted);font-style:italic;line-height:1.5}
+.fc-controls{display:flex;justify-content:center;gap:12px;margin-bottom:14px}
+
+/* ─── QUIZ ─── */
+.quiz-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:24px;margin-bottom:14px}
+.quiz-q{font-size:17px;font-weight:700;margin-bottom:20px;line-height:1.45}
+.quiz-options{display:flex;flex-direction:column;gap:10px}
+.quiz-opt{padding:13px 18px;border:1.5px solid var(--border);border-radius:var(--r);cursor:pointer;font-size:14px;transition:all .2s;display:flex;align-items:center;gap:12px}
+.quiz-opt:hover{border-color:var(--p);background:rgba(13,123,131,.04)}
+.quiz-opt.correct{border-color:#10b981;background:rgba(16,185,129,.08);color:#065f46;pointer-events:none}
+.quiz-opt.wrong{border-color:#ef4444;background:rgba(239,68,68,.07);color:#991b1b;pointer-events:none}
+.dark .quiz-opt.correct{color:#6ee7b7}
+.dark .quiz-opt.wrong{color:#fca5a5}
+.opt-letter{width:30px;height:30px;border-radius:9px;background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+
+/* ─── LEADERBOARD ─── */
+.lb-list{display:flex;flex-direction:column;gap:10px}
+.lb-item{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:14px 18px;display:flex;align-items:center;gap:14px;transition:all .2s}
+.lb-item:hover{transform:translateX(3px);box-shadow:var(--shadow)}
+.lb-rank{width:34px;font-size:15px;font-weight:800;text-align:center;color:var(--muted)}
+.rank1{color:#f59e0b}.rank2{color:#94a3b8}.rank3{color:#b45309}
+.lb-avatar{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;color:#fff;flex-shrink:0}
+.lb-info{flex:1;min-width:0}
+.lb-name{font-size:14px;font-weight:600}
+.lb-level{font-size:12px;color:var(--muted)}
+.lb-xp{font-size:15px;font-weight:800;color:var(--p)}
+
+/* ─── PROFILE ─── */
+.profile-hero{background:linear-gradient(135deg,var(--p),var(--s));border-radius:var(--r2);padding:28px;color:#fff;text-align:center;margin-bottom:20px}
+.profile-avatar-big{width:82px;height:82px;border-radius:50%;background:rgba(255,255,255,.22);margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800;border:3px solid rgba(255,255,255,.5)}
+.badge-row{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.badge{padding:4px 13px;border-radius:20px;font-size:12px;font-weight:600;background:rgba(255,255,255,.2);color:#fff}
+
+/* ─── SETTINGS ─── */
+.settings-section{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:20px;margin-bottom:14px}
+.settings-section-title{font-size:15px;font-weight:700;margin-bottom:14px}
+.setting-row{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--border)}
+.setting-row:last-child{border-bottom:none;padding-bottom:0}
+.setting-label{font-size:14px;font-weight:500}
+.setting-sub{font-size:12px;color:var(--muted);margin-top:2px}
+.toggle{width:48px;height:26px;background:var(--border);border-radius:20px;position:relative;cursor:pointer;transition:background .25s;flex-shrink:0}
+.toggle.on{background:var(--p)}
+.toggle::after{content:'';width:20px;height:20px;background:#fff;border-radius:50%;position:absolute;top:3px;left:3px;transition:left .25s;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.toggle.on::after{left:25px}
+
+/* ─── PAYMENT ─── */
+.plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px}
+.plan-card{background:var(--card);border:1.5px solid var(--border);border-radius:var(--r2);padding:24px;text-align:center;cursor:pointer;transition:all .2s;position:relative}
+.plan-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.plan-card.popular{border-color:var(--p);box-shadow:0 0 0 3px rgba(13,123,131,.12)}
+.popular-badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--p),var(--s));color:#fff;font-size:11px;font-weight:700;padding:4px 16px;border-radius:20px;white-space:nowrap}
+.plan-name{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.9px;color:var(--muted);margin-bottom:8px}
+.plan-price{font-size:38px;font-weight:800;color:var(--text);line-height:1;margin-bottom:2px}
+.plan-period{font-size:12px;color:var(--muted);margin-bottom:16px}
+.plan-features{text-align:left;margin-bottom:18px;display:flex;flex-direction:column;gap:9px}
+.plan-feat{font-size:13px;display:flex;gap:8px;align-items:flex-start;color:var(--muted)}
+.plan-feat.yes{color:var(--text)}
+
+/* ─── CERTIFICATES ─── */
+.cert-card{background:linear-gradient(135deg,#fffbeb,#fef3c7);border:2px solid #fde68a;border-radius:var(--r2);padding:28px;text-align:center;position:relative;overflow:hidden;margin-bottom:16px}
+.dark .cert-card{background:linear-gradient(135deg,#1c1407,#2d1f07);border-color:#78350f}
+.cert-title{font-size:21px;font-weight:800;color:#92400e;margin-bottom:4px}
+.dark .cert-title{color:#fbbf24}
+.cert-name{font-size:19px;font-weight:700;color:var(--text);margin:12px 0 5px}
+.cert-level{font-size:14px;color:var(--muted)}
+.cert-seal{font-size:58px;margin:12px 0}
+.cert-corner{position:absolute;font-size:60px;opacity:.06}
+
+/* ─── ANALYTICS ─── */
+.chart-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:20px;margin-bottom:16px}
+.bar-chart{display:flex;align-items:flex-end;gap:8px;height:110px;margin-top:16px}
+.bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px}
+.bar{width:100%;border-radius:7px 7px 0 0;transition:height .7s cubic-bezier(.4,0,.2,1);min-height:4px;cursor:pointer}
+.bar:hover{filter:brightness(1.1)}
+.bar-label{font-size:10.5px;color:var(--muted);font-weight:500}
+.bar-val{font-size:10px;color:var(--p);font-weight:700}
+
+/* ─── VIDEO ─── */
+.video-player{background:#0a1628;border-radius:var(--r2);aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;margin-bottom:16px;cursor:pointer}
+.play-btn-big{width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;font-size:30px;transition:transform .2s;box-shadow:0 4px 24px rgba(0,0,0,.3)}
+.play-btn-big:hover{transform:scale(1.1)}
+.video-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(13,123,131,.75),rgba(6,182,212,.55));display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;transition:opacity .3s}
+.video-title-overlay{font-size:18px;font-weight:700;color:#fff;font-family:'Syne',sans-serif;text-align:center;padding:0 20px}
+
+/* ─── VOCAB ─── */
+.vocab-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.vocab-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:16px;cursor:pointer;transition:all .2s}
+.vocab-card:hover{border-color:var(--p);transform:translateY(-2px);box-shadow:var(--shadow)}
+.vocab-word{font-size:19px;font-weight:800;color:var(--p);margin-bottom:4px}
+.vocab-pron{font-size:12px;color:var(--muted);margin-bottom:6px;font-style:italic}
+.vocab-trans{font-size:14px;font-weight:600;margin-bottom:4px}
+.vocab-example{font-size:12px;color:var(--muted);font-style:italic;line-height:1.45}
+.pos-chip{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;background:rgba(13,123,131,.1);color:var(--p);padding:2px 9px;border-radius:20px;display:inline-block;margin-bottom:8px}
+
+/* ─── LEVELS ─── */
+.levels-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.level-card{background:var(--card);border:1.5px solid var(--border);border-radius:var(--r2);padding:20px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
+.level-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.level-card.unlocked{border-color:transparent}
+.level-card.locked{opacity:.6}
+.level-num{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:6px}
+.level-title{font-size:17px;font-weight:800;margin-bottom:4px}
+.level-desc{font-size:12.5px;color:var(--muted);margin-bottom:12px}
+.level-bg{position:absolute;right:-16px;top:-16px;font-size:85px;opacity:.07;pointer-events:none}
+.level-footer{display:flex;align-items:center;justify-content:space-between}
+.level-xp{font-size:12px;font-weight:700;color:#f59e0b}
+
+/* ─── GRAMMAR ─── */
+.grammar-rule{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:20px;margin-bottom:14px}
+.grammar-rule h3{font-size:16px;font-weight:700;margin-bottom:10px;color:var(--p);font-family:'Syne',sans-serif}
+.grammar-example{background:var(--bg);border-left:3px solid var(--p);padding:10px 16px;border-radius:0 var(--r) var(--r) 0;font-size:14px;margin:10px 0;font-style:italic;line-height:1.55}
+.grammar-note{font-size:13.5px;color:var(--muted);line-height:1.65}
+.fill-blank{border:none;border-bottom:2px solid var(--p);background:transparent;font-size:15px;font-family:'DM Sans',sans-serif;color:var(--p);outline:none;width:110px;text-align:center;font-weight:600;padding:2px 4px}
+
+/* ─── SEARCH ─── */
+.search-results{display:flex;flex-direction:column;gap:10px}
+.search-result{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:14px 18px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:14px}
+.search-result:hover{border-color:var(--p);transform:translateX(4px);box-shadow:var(--shadow)}
+
+/* ─── WEEKLY GOALS ─── */
+.goals-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:20px;margin-bottom:24px}
+
+/* ─── MODAL ─── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:1000;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .3s}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal-box{background:var(--card);border-radius:var(--r2);padding:30px;max-width:500px;width:90%;transform:scale(.93) translateY(10px);transition:all .3s;border:1px solid var(--border);box-shadow:0 24px 64px rgba(0,0,0,.2)}
+.modal-overlay.open .modal-box{transform:scale(1) translateY(0)}
+
+/* ─── TOAST ─── */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:13px 20px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 32px rgba(0,0,0,.15);z-index:2000;font-size:13.5px;transform:translateX(120%) translateY(0);transition:transform .45s cubic-bezier(.34,1.56,.64,1);font-weight:500}
+.toast.show{transform:translateX(0)}
+.toast-icon{font-size:20px;flex-shrink:0}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeInUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideInLeft{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:translateX(0)}}
+.anim-fade{animation:fadeInUp .38s cubic-bezier(.4,0,.2,1) both}
+.anim-slide{animation:slideInLeft .3s ease both}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:5px}
+::-webkit-scrollbar-thumb:hover{background:var(--muted)}
+
+/* ─── MOBILE ─── */
+@media(max-width:768px){
+  .sidebar{position:fixed;z-index:200;transform:translateX(-100%);height:100vh}
+  .sidebar.open{transform:translateX(0)}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .courses-grid{grid-template-columns:1fr}
+  .plan-grid{grid-template-columns:1fr}
+  .levels-grid{grid-template-columns:1fr}
+  .vocab-grid{grid-template-columns:1fr}
+  .menu-toggle{display:flex!important}
+  .content{padding:16px}
+}
+.menu-toggle{display:none}
+</style>
+</head>
+<body>
+
+<!-- Toast Notification -->
+<div id="toast" class="toast">
+  <span class="toast-icon" id="toast-icon">✅</span>
+  <span id="toast-msg">Готово!</span>
+</div>
+
+<!-- Modal -->
+<div id="modal" class="modal-overlay" onclick="closeModalOutside(event)">
+  <div class="modal-box">
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<!-- App -->
+<div class="app" id="app">
+
+  <!-- Sidebar -->
+  <nav class="sidebar" id="sidebar">
+    <div class="logo-area">
+      <div class="logo-icon">S</div>
+      <div>
+        <div class="logo-text">Sharapat English</div>
+        <div class="logo-sub">Платформа обучения</div>
+      </div>
+    </div>
+
+    <div class="nav-section">Главное</div>
+    <div class="nav-item active" onclick="navigate('dashboard')"><span class="nav-icon">🏠</span>Дашборд</div>
+    <div class="nav-item" onclick="navigate('levels')"><span class="nav-icon">📊</span>Уровни</div>
+    <div class="nav-item" onclick="navigate('lessons')"><span class="nav-icon">📚</span>Уроки<span class="nav-badge">12</span></div>
+    <div class="nav-item" onclick="navigate('ai-chat')"><span class="nav-icon">🤖</span>ИИ-учитель</div>
+
+    <div class="nav-section">Навыки</div>
+    <div class="nav-item" onclick="navigate('grammar')"><span class="nav-icon">✏️</span>Грамматика</div>
+    <div class="nav-item" onclick="navigate('vocabulary')"><span class="nav-icon">📖</span>Словарь</div>
+    <div class="nav-item" onclick="navigate('video')"><span class="nav-icon">🎬</span>Видеоуроки</div>
+    <div class="nav-item" onclick="navigate('flashcards')"><span class="nav-icon">🃏</span>Флеш-карты</div>
+    <div class="nav-item" onclick="navigate('quiz')"><span class="nav-icon">🧩</span>Тесты</div>
+
+    <div class="nav-section">Прогресс</div>
+    <div class="nav-item" onclick="navigate('analytics')"><span class="nav-icon">📈</span>Аналитика</div>
+    <div class="nav-item" onclick="navigate('leaderboard')"><span class="nav-icon">🏆</span>Рейтинг</div>
+    <div class="nav-item" onclick="navigate('certificates')"><span class="nav-icon">🎓</span>Сертификаты</div>
+
+    <div class="nav-section">Аккаунт</div>
+    <div class="nav-item" onclick="navigate('profile')"><span class="nav-icon">👤</span>Профиль</div>
+    <div class="nav-item" onclick="navigate('payment')"><span class="nav-icon">💎</span>Подписка<span class="nav-badge gold">PRO</span></div>
+    <div class="nav-item" onclick="navigate('settings')"><span class="nav-icon">⚙️</span>Настройки</div>
+
+    <div class="sidebar-bottom">
+      <div class="xp-mini">
+        <div class="xp-mini-top">
+          <span class="xp-mini-label">⚡ Опыт (XP)</span>
+          <span class="xp-mini-val">2,450 / 3,000</span>
+        </div>
+        <div class="xp-bar"><div class="xp-fill" style="width:82%"></div></div>
+      </div>
+      <div class="premium-btn" onclick="showPremiumModal()">✨ Перейти на Премиум</div>
+    </div>
+  </nav>
+
+  <!-- Main -->
+  <div class="main">
+    <!-- Topbar -->
+    <div class="topbar">
+      <div class="icon-btn menu-toggle" id="menu-btn" onclick="toggleSidebar()" title="Меню">☰</div>
+      <div class="search-box">
+        <span>🔍</span>
+        <input id="search-input" placeholder="Поиск уроков, слов, тем..." oninput="handleSearch(this.value)" onblur="clearSearch()">
+      </div>
+      <div class="topbar-right">
+        <div class="streak-badge" title="Дней подряд">🔥 <span id="streak-count">12</span> дней</div>
+        <div class="icon-btn" onclick="showNotif()" title="Уведомления">🔔</div>
+        <div class="icon-btn" onclick="toggleDark()" id="dark-btn" title="Тёмная тема">🌙</div>
+        <div class="avatar-btn" onclick="navigate('profile')" title="Профиль">А</div>
+      </div>
+    </div>
+
+    <!-- Page Content -->
+    <div class="content anim-fade" id="content"></div>
+  </div>
+</div>
+
+<script>
+// ─── STATE ───
+let currentPage = 'dashboard';
+let isDark = false;
+let bookmarks = JSON.parse(localStorage.getItem('se_bookmarks') || '[]');
+let notes = JSON.parse(localStorage.getItem('se_notes') || '[]');
+let quizAnswered = {};
+let fcIndex = 0;
+let fcFlipped = false;
+let videoPlaying = false;
+let videoProgress = 35;
+let toggleStates = { darkmode:false, notify:true, offline:false, sounds:true, email:true, achiev:true, anim:true, telegram:false };
+let chatHistory = [];
+let quizScore = 0;
+
+// ─── DATA ───
+const flashcards = [
+  { word:'Accomplish', pron:'/əˈkʌmplɪʃ/', trans:'Достигать, выполнять', example:'She accomplished all her goals.', pos:'Глагол' },
+  { word:'Remarkable', pron:'/rɪˈmɑːkəbl/', trans:'Замечательный, выдающийся', example:'It was a remarkable achievement.', pos:'Прилагательное' },
+  { word:'Perseverance', pron:'/ˌpɜːsɪˈvɪərəns/', trans:'Настойчивость, упорство', example:'Success requires perseverance.', pos:'Существительное' },
+  { word:'Eloquent', pron:'/ˈeləkwənt/', trans:'Красноречивый, выразительный', example:'She gave an eloquent speech.', pos:'Прилагательное' },
+  { word:'Ambiguous', pron:'/æmˈbɪɡjuəs/', trans:'Неоднозначный, двусмысленный', example:'The message was ambiguous.', pos:'Прилагательное' },
+  { word:'Resilient', pron:'/rɪˈzɪliənt/', trans:'Стойкий, упругий', example:'Children are incredibly resilient.', pos:'Прилагательное' },
+];
+
+const quizData = [
+  { q:'Выберите правильную форму глагола: "She ___ to school every day."', opts:['go','goes','going','gone'], correct:1, exp:'Используем "goes" т.к. подлежащее — She (3-е лицо, ед. число). В Present Simple добавляем -s/-es.' },
+  { q:'Что означает слово "Perseverance"?', opts:['Удовольствие','Настойчивость','Уверенность','Воображение'], correct:1, exp:'"Perseverance" = настойчивость, упорство в достижении цели.' },
+  { q:'Выберите правильный артикль: "___ Eiffel Tower is in Paris."', opts:['A','An','The','—'], correct:2, exp:'Используем "The" для конкретных уникальных объектов. Башня — одна в мире, поэтому определённый артикль.' },
+  { q:'Какое время используется для действий прямо сейчас?', opts:['Simple Present','Present Continuous','Present Perfect','Past Simple'], correct:1, exp:'"Present Continuous" (I am doing) — для действий, происходящих в данный момент.' },
+  { q:'Выберите правильный вариант: "If I ___ rich, I would travel the world."', opts:['am','was','were','be'], correct:2, exp:'В условных предложениях 2-го типа используем "were" для всех лиц (I/he/she/it were).' },
+];
+
+const leaderboardData = [
+  { name:'Айгерим К.', level:'Upper-Intermediate', xp:5840, avatar:'А', color:'#0d7b83' },
+  { name:'Бекзат М.', level:'Advanced', xp:5210, avatar:'Б', color:'#06b6d4' },
+  { name:'Дина С.', level:'Intermediate', xp:4930, avatar:'Д', color:'#14b8a6' },
+  { name:'Нурлан А.', level:'Upper-Intermediate', xp:4650, avatar:'Н', color:'#8b5cf6' },
+  { name:'Асель Т.', level:'Pre-Intermediate', xp:4100, avatar:'А', color:'#f59e0b' },
+  { name:'Ержан П.', level:'Intermediate', xp:3920, avatar:'Е', color:'#ec4899' },
+  { name:'Малика У.', level:'Elementary', xp:3500, avatar:'М', color:'#10b981' },
+  { name:'Тимур Б.', level:'Beginner', xp:3120, avatar:'Т', color:'#f97316' },
+];
+
+const vocabData = [
+  { word:'Achieve', pron:'/əˈtʃiːv/', trans:'Достигать', example:'"I want to achieve my goals." — Я хочу достичь своих целей.', pos:'Глагол' },
+  { word:'Significant', pron:'/sɪɡˈnɪfɪkənt/', trans:'Значительный', example:'"This is a significant change." — Это значительное изменение.', pos:'Прилагательное' },
+  { word:'Challenge', pron:'/ˈtʃælɪndʒ/', trans:'Вызов, трудность', example:'"Every challenge is an opportunity." — Каждая трудность — это возможность.', pos:'Существительное' },
+  { word:'Improve', pron:'/ɪmˈpruːv/', trans:'Улучшать', example:'"Practice helps you improve." — Практика помогает улучшиться.', pos:'Глагол' },
+  { word:'Confident', pron:'/ˈkɒnfɪdənt/', trans:'Уверенный', example:'"Be confident in yourself." — Будьте уверены в себе.', pos:'Прилагательное' },
+  { word:'Fluent', pron:'/ˈfluːənt/', trans:'Свободно владеющий', example:'"She is fluent in English." — Она свободно говорит по-английски.', pos:'Прилагательное' },
+];
+
+const grammarRules = [
+  { title:'Present Simple — Настоящее простое', content:'Используется для постоянных действий, фактов, привычек и расписаний. Форма: Subject + V(s/es) для 3-го лица ед. числа.', ex:'She works every day. / The sun rises in the east. / They play football on weekends.', blanks:true },
+  { title:'Present Continuous — Настоящее длительное', content:'Используется для действий, происходящих прямо сейчас или в этот период времени. Форма: am/is/are + V-ing.', ex:'"I am studying English right now." / "They are working on a new project this month."', blanks:false },
+  { title:'Past Simple — Прошедшее простое', content:'Используется для завершённых действий в прошлом. Форма: V2 (правильные: +ed, неправильные: см. таблицу).', ex:'"She visited London last year." / "We watched a film yesterday." / "He went to the store."', blanks:false },
+  { title:'Present Perfect — Настоящее совершённое', content:'Используется для действий, связанных с настоящим, или опыта без указания конкретного времени. Форма: have/has + V3.', ex:'"I have visited Paris." / "She has already finished the task." / "Have you ever eaten sushi?"', blanks:false },
+];
+
+const levels = [
+  { n:1, name:'Beginner', desc:'Базовые слова и фразы. Алфавит, цифры, цвета.', icon:'🌱', color:'#d1fae5', lessons:20, done:20, xp:500, unlocked:true },
+  { n:2, name:'Elementary', desc:'Простые предложения, диалоги, базовая грамматика.', icon:'📗', color:'#dcfce7', lessons:18, done:12, xp:800, unlocked:true },
+  { n:3, name:'Pre-Intermediate', desc:'Времена, описания, базовые навыки общения.', icon:'📘', color:'#dbeafe', lessons:22, done:8, xp:1200, unlocked:true },
+  { n:4, name:'Intermediate', desc:'Сложные структуры, деловой английский.', icon:'📙', color:'#fef3c7', lessons:25, done:0, xp:1800, unlocked:false },
+  { n:5, name:'Upper-Intermediate', desc:'Беглость, нюансы, идиомы и выражения.', icon:'📕', color:'#f3e8ff', lessons:24, done:0, xp:2500, unlocked:false },
+  { n:6, name:'Advanced', desc:'Уровень носителя, академический английский.', icon:'🌟', color:'#fce7f3', lessons:20, done:0, xp:3500, unlocked:false },
+  { n:7, name:'IELTS Master', desc:'Полная подготовка к IELTS 7.0+', icon:'🏆', color:'#fff7ed', lessons:30, done:0, xp:5000, unlocked:false },
+];
+
+// ─── NAVIGATION ───
+function navigate(page) {
+  currentPage = page;
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(el => {
+    if (el.getAttribute('onclick') && el.getAttribute('onclick').includes(`'${page}'`))
+      el.classList.add('active');
+  });
+  // Close sidebar on mobile
+  if (window.innerWidth <= 768) {
+    document.getElementById('sidebar').classList.remove('open');
+  }
+  render();
+}
+
+function render() {
+  const c = document.getElementById('content');
+  c.className = 'content anim-fade';
+  const pages = {
+    'dashboard': renderDashboard,
+    'levels': renderLevels,
+    'lessons': renderLessons,
+    'ai-chat': renderAIChat,
+    'grammar': renderGrammar,
+    'vocabulary': renderVocab,
+    'video': renderVideo,
+    'flashcards': renderFlashcards,
+    'quiz': renderQuiz,
+    'analytics': renderAnalytics,
+    'leaderboard': renderLeaderboard,
+    'certificates': renderCertificates,
+    'profile': renderProfile,
+    'payment': renderPayment,
+    'settings': renderSettings,
+    'search': renderSearchResults,
+  };
+  c.innerHTML = (pages[currentPage] || renderDashboard)();
+  if (currentPage === 'ai-chat') initChat();
+  if (currentPage === 'flashcards') updateFC();
+  if (currentPage === 'analytics') setTimeout(animBars, 120);
+}
+
+// ─── DASHBOARD ───
+function renderDashboard() {
+  return `
+  <div class="hero-banner">
+    <div class="hero-title">👋 Добро пожаловать, Айгерим!</div>
+    <div class="hero-sub">Сегодня отличный день для обучения. Вы на правильном пути — продолжайте!</div>
+    <div class="hero-actions">
+      <button class="btn btn-white" onclick="navigate('lessons')">▶ Продолжить обучение</button>
+      <button class="btn btn-outline-white" onclick="navigate('ai-chat')">🤖 Спросить ИИ-учителя</button>
+      <button class="btn btn-outline-white" onclick="navigate('flashcards')">🃏 Флеш-карты</button>
+    </div>
+  </div>
+  <div class="stats-grid">
+    ${statCard('⚡','2,450','XP заработано','+120 сегодня','green','rgba(13,123,131,.1)')}
+    ${statCard('🔥','12','Дней подряд','Личный рекорд!','amber','rgba(245,158,11,.1)')}
+    ${statCard('📚','47','Уроков пройдено','из 120 всего','green','rgba(20,184,166,.1)')}
+    ${statCard('🏆','3-е','Место в рейтинге','↑2 за неделю','green','rgba(139,92,246,.1)')}
+  </div>
+  <div class="section-head"><div class="section-title">📚 Мои курсы</div><div class="see-all" onclick="navigate('levels')">Все уровни →</div></div>
+  <div class="courses-grid">
+    ${courseCard('🌱','Beginner English','Beginner','20/20 уроков',100,'#d1fae5')}
+    ${courseCard('📝','Грамматика IELTS','IELTS Prep','8/15 уроков',53,'#ede9fe')}
+    ${courseCard('🗣️','Разговорный английский','Speaking','5/10 уроков',50,'#dcfce7')}
+  </div>
+  <div class="section-head"><div class="section-title">⚡ Рекомендованные уроки</div><div class="see-all" onclick="navigate('lessons')">Все уроки →</div></div>
+  <div class="lesson-list">
+    ${lessonItem(1,'Present Perfect Tense','Грамматика • 15 мин • Pre-Int','✅','done','+50 XP')}
+    ${lessonItem(2,'Business Vocabulary','Словарь • 20 мин • Elementary','▶','todo','+40 XP')}
+    ${lessonItem(3,'IELTS Writing Task 2','Письмо • 30 мин • Intermediate','🔒','lock','+80 XP')}
+    ${lessonItem(4,'Listening: BBC Podcast','Аудирование • 25 мин • Pre-Int','▶','todo','+45 XP')}
+  </div>
+  <div class="section-head"><div class="section-title">🎯 Цели на неделю</div></div>
+  <div class="goals-card">
+    ${weekGoal('Пройдено уроков',5,7,'📚')}
+    ${weekGoal('Выучено слов',42,50,'📝')}
+    ${weekGoal('Минут практики',180,300,'⏱️')}
+    ${weekGoal('Дней подряд',12,14,'🔥')}
+  </div>`;
+}
+
+function statCard(icon, val, label, delta, cls, bg) {
+  return `<div class="stat-card">
+    <div class="stat-icon" style="background:${bg}">${icon}</div>
+    <div class="stat-val">${val}</div>
+    <div class="stat-label">${label}</div>
+    <div class="stat-delta ${cls||''}">${delta}</div>
+  </div>`;
+}
+
+function courseCard(icon, title, tag, meta, prog, bg) {
+  return `<div class="course-card" onclick="navigate('lessons')">
+    <div class="course-thumb" style="background:${bg}">${icon}</div>
+    <div class="course-body">
+      <div class="course-tag">${tag}</div>
+      <div class="course-title">${title}</div>
+      <div class="course-meta">📖 ${meta}</div>
+      <div style="margin-top:10px">
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:4px"><span>Прогресс</span><span style="font-weight:700;color:var(--p)">${prog}%</span></div>
+        <div class="prog-bar"><div class="prog-fill" style="width:${prog}%"></div></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function lessonItem(num, title, sub, icon, state, xp) {
+  const colors = { done:'rgba(16,185,129,.12)', todo:'rgba(6,182,212,.1)', lock:'rgba(100,116,139,.08)' };
+  const textColors = { done:'#10b981', todo:'var(--s)', lock:'var(--muted)' };
+  return `<div class="lesson-item" onclick="openLesson(${num})">
+    <div class="lesson-num" style="background:${colors[state]};color:${textColors[state]}">${num}</div>
+    <div class="lesson-info">
+      <div class="lesson-title">${title}</div>
+      <div class="lesson-sub">${sub}</div>
+    </div>
+    <div class="lesson-right">
+      <div class="xp-chip">${xp}</div>
+      <div class="check-icon ${state}">${icon}</div>
+    </div>
+  </div>`;
+}
+
+function weekGoal(label, curr, total, icon) {
+  const p = Math.round(curr / total * 100);
+  return `<div style="display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid var(--border)">
+    <div style="font-size:22px;width:30px">${icon}</div>
+    <div style="flex:1">
+      <div style="font-size:13px;font-weight:600;margin-bottom:5px;display:flex;justify-content:space-between">
+        <span>${label}</span>
+        <span style="color:var(--p);font-family:'Syne',sans-serif">${curr}/${total}</span>
+      </div>
+      <div class="prog-bar"><div class="prog-fill" style="width:${p}%"></div></div>
+    </div>
+    <div style="font-size:12px;font-weight:700;color:${p>=100?'#10b981':'var(--muted)'}">${p}%</div>
+  </div>`;
+}
+
+// ─── LEVELS ───
+function renderLevels() {
+  return `
+  <div class="section-head"><div class="section-title">📊 Уровни обучения</div></div>
+  <p style="font-size:14px;color:var(--muted);margin-bottom:20px">Проходите уровни последовательно. Каждый открытый уровень открывает новые уроки и возможности.</p>
+  <div class="levels-grid">
+    ${levels.map(l => `
+    <div class="level-card ${l.unlocked ? 'unlocked' : 'locked'}"
+      style="${l.unlocked ? `background:linear-gradient(135deg,${l.color},${l.color}99);border-color:transparent` : ''}"
+      onclick="${l.unlocked ? `navigate('lessons')` : `showToast('🔒 Завершите предыдущий уровень для открытия')`}">
+      <div class="level-bg">${l.icon}</div>
+      <div style="position:relative">
+        <div class="level-num">Уровень ${l.n}</div>
+        <div class="level-title">${l.name}</div>
+        <div class="level-desc">${l.desc}</div>
+        <div class="prog-bar" style="margin-bottom:10px">
+          <div class="prog-fill" style="width:${Math.round(l.done/l.lessons*100)}%"></div>
+        </div>
+        <div class="level-footer">
+          <span style="font-size:12px;color:var(--muted)">${l.done}/${l.lessons} уроков</span>
+          <span class="level-xp">⚡ ${l.xp.toLocaleString()} XP</span>
+          ${l.unlocked ? '<span style="font-size:12px;color:#10b981;font-weight:600">● Открыт</span>' : '<span style="font-size:16px">🔒</span>'}
+        </div>
+      </div>
+    </div>`).join('')}
+  </div>`;
+}
+
+// ─── LESSONS ───
+function renderLessons() {
+  const allLessons = [
+    [1,'Present Simple & Continuous','Грамматика • Beginner • 15 мин','✅','done','+50 XP'],
+    [2,'Business Vocabulary (A–D)','Словарь • Elementary • 20 мин','▶','todo','+40 XP'],
+    [3,'IELTS Writing Task 2','Письмо • Intermediate • 30 мин','▶','todo','+80 XP'],
+    [4,'Listening: BBC World News','Аудирование • Pre-Int • 25 мин','▶','todo','+45 XP'],
+    [5,'Conditionals (If-clauses)','Грамматика • Intermediate • 20 мин','🔒','lock','+60 XP'],
+    [6,'Academic Word List Part 1','Словарь • Upper-Int • 35 мин','🔒','lock','+70 XP'],
+    [7,'Passive Voice','Грамматика • Pre-Int • 18 мин','✅','done','+55 XP'],
+    [8,'IELTS Speaking: Part 2','Говорение • Intermediate • 40 мин','🔒','lock','+90 XP'],
+  ];
+  return `
+  <div class="section-head"><div class="section-title">📚 Все уроки</div></div>
+  <div class="tabs" id="lessons-tabs">
+    <div class="tab active" onclick="switchTab(this,'tab-all','lessons-tabs')">Все</div>
+    <div class="tab" onclick="switchTab(this,'tab-grammar','lessons-tabs')">Грамматика</div>
+    <div class="tab" onclick="switchTab(this,'tab-vocab','lessons-tabs')">Словарь</div>
+    <div class="tab" onclick="switchTab(this,'tab-listen','lessons-tabs')">Аудирование</div>
+    <div class="tab" onclick="switchTab(this,'tab-write','lessons-tabs')">Письмо</div>
+  </div>
+  <div id="tab-all" class="lesson-list">${allLessons.map(l => lessonItem(...l)).join('')}</div>
+  <div id="tab-grammar" class="lesson-list" style="display:none">
+    ${[[1,'Present Simple & Continuous','Грамматика • Beginner • 15 мин','✅','done','+50 XP'],[2,'Conditionals (If-clauses)','Грамматика • Intermediate • 20 мин','🔒','lock','+60 XP'],[3,'Passive Voice','Грамматика • Pre-Int • 18 мин','✅','done','+55 XP']].map(l => lessonItem(...l)).join('')}
+  </div>
+  <div id="tab-vocab" class="lesson-list" style="display:none">
+    ${[[1,'Business Vocabulary (A–D)','Словарь • Elementary • 20 мин','▶','todo','+40 XP'],[2,'Academic Word List Part 1','Словарь • Upper-Int • 35 мин','🔒','lock','+70 XP']].map(l => lessonItem(...l)).join('')}
+  </div>
+  <div id="tab-listen" class="lesson-list" style="display:none">
+    ${[[1,'Listening: BBC World News','Аудирование • Pre-Int • 25 мин','▶','todo','+45 XP']].map(l => lessonItem(...l)).join('')}
+  </div>
+  <div id="tab-write" class="lesson-list" style="display:none">
+    ${[[1,'IELTS Writing Task 2','Письмо • Intermediate • 30 мин','▶','todo','+80 XP'],[2,'IELTS Speaking: Part 2','Говорение • Intermediate • 40 мин','🔒','lock','+90 XP']].map(l => lessonItem(...l)).join('')}
+  </div>`;
+}
+
+// ─── AI CHAT ───
+function renderAIChat() {
+  chatHistory = [];
+  return `
+  <div class="chat-container">
+    <div class="chat-header">
+      <div class="ai-avatar">🤖</div>
+      <div>
+        <div style="font-size:15px;font-weight:700;font-family:'Syne',sans-serif">ИИ-учитель Sharapat</div>
+        <div class="ai-status"><div class="dot-green"></div>Онлайн — готов помочь</div>
+      </div>
+      <div style="margin-left:auto;display:flex;gap:8px">
+        <button class="btn btn-ghost" style="font-size:12px" onclick="clearChat()">🗑 Очистить</button>
+        <button class="btn btn-primary" style="font-size:12px" onclick="showToast('📥 История сохранена!')">💾 Сохранить</button>
+      </div>
+    </div>
+    <div class="chat-messages" id="chat-msgs"></div>
+    <div class="chat-input-area">
+      <div class="chat-suggestions">
+        <div class="suggestion" onclick="sendSuggestion(this)">Объясни Present Perfect</div>
+        <div class="suggestion" onclick="sendSuggestion(this)">Помоги с IELTS Writing</div>
+        <div class="suggestion" onclick="sendSuggestion(this)">Проверь мой текст</div>
+        <div class="suggestion" onclick="sendSuggestion(this)">Слова для IELTS 7.0</div>
+        <div class="suggestion" onclick="sendSuggestion(this)">Как улучшить Speaking?</div>
+        <div class="suggestion" onclick="sendSuggestion(this)">Разница между do и make</div>
+      </div>
+      <div class="chat-input-row">
+        <input id="chat-in" placeholder="Спросите ИИ-учителя на любом языке..." onkeydown="if(event.key==='Enter')sendChat()">
+        <button class="send-btn" onclick="sendChat()" title="Отправить">➤</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function initChat() {
+  addAIMsg('Привет! Я ваш персональный ИИ-учитель английского языка 🎓\n\nЯ помогу вам с:\n• Грамматикой и объяснениями правил\n• Подготовкой к IELTS (Writing, Speaking, Reading)\n• Пополнением словарного запаса\n• Исправлением текстов и переводами\n• Произношением и разговорной практикой\n\nЗадайте любой вопрос или выберите тему выше! 🚀');
+}
+
+function addAIMsg(text) {
+  const div = document.getElementById('chat-msgs');
+  if (!div) return;
+  const msg = document.createElement('div');
+  msg.className = 'msg ai anim-fade';
+  msg.innerHTML = `<div class="msg-avatar">🤖</div><div class="msg-bubble">${text.replace(/\n/g,'<br>')}</div>`;
+  div.appendChild(msg);
+  div.scrollTop = div.scrollHeight;
+}
+
+function addUserMsg(text) {
+  const div = document.getElementById('chat-msgs');
+  if (!div) return;
+  const msg = document.createElement('div');
+  msg.className = 'msg user anim-fade';
+  msg.innerHTML = `<div class="msg-bubble">${text}</div><div class="msg-avatar">А</div>`;
+  div.appendChild(msg);
+  div.scrollTop = div.scrollHeight;
+}
+
+function addTypingIndicator() {
+  const div = document.getElementById('chat-msgs');
+  if (!div) return;
+  const ti = document.createElement('div');
+  ti.className = 'msg ai';
+  ti.id = 'typing-indicator';
+  ti.innerHTML = `<div class="msg-avatar">🤖</div><div class="typing-indicator"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div>`;
+  div.appendChild(ti);
+  div.scrollTop = div.scrollHeight;
+}
+
+async function sendChat() {
+  const inp = document.getElementById('chat-in');
+  if (!inp || !inp.value.trim()) return;
+  const text = inp.value.trim();
+  inp.value = '';
+  inp.disabled = true;
+  addUserMsg(text);
+  chatHistory.push({ role: 'user', content: text });
+  addTypingIndicator();
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 700,
+        system: `Ты — дружелюбный, профессиональный ИИ-учитель английского языка на платформе "Sharapat English". Отвечай на русском языке (если пользователь не пишет по-английски). Давай чёткие, понятные объяснения с примерами. Используй эмодзи для живости. Помогай с грамматикой, IELTS, словарём, переводами, произношением. Будь мотивирующим и поддерживающим. Ответы — краткие и полезные (до 250 слов). Если спрашивают на английском — отвечай на английском.`,
+        messages: chatHistory
+      })
+    });
+    const data = await res.json();
+    document.getElementById('typing-indicator')?.remove();
+    const reply = data.content?.[0]?.text || 'Извините, произошла ошибка. Попробуйте ещё раз.';
+    chatHistory.push({ role: 'assistant', content: reply });
+    addAIMsg(reply);
+  } catch(e) {
+    document.getElementById('typing-indicator')?.remove();
+    addAIMsg('⚠️ Не удалось подключиться к ИИ-учителю. Проверьте интернет-соединение и попробуйте снова.');
+  }
+  inp.disabled = false;
+  inp.focus();
+}
+
+function sendSuggestion(el) {
+  const inp = document.getElementById('chat-in');
+  if (inp) { inp.value = el.textContent; sendChat(); }
+}
+function clearChat() {
+  document.getElementById('chat-msgs').innerHTML = '';
+  chatHistory = [];
+  initChat();
+}
+
+// ─── GRAMMAR ───
+function renderGrammar() {
+  return `
+  <div class="section-head"><div class="section-title">✏️ Грамматика английского языка</div></div>
+  <div class="tabs" id="grammar-tabs">
+    <div class="tab active" onclick="switchTab(this,'g-rules','grammar-tabs')">Правила</div>
+    <div class="tab" onclick="switchTab(this,'g-exercises','grammar-tabs')">Упражнения</div>
+    <div class="tab" onclick="switchTab(this,'g-table','grammar-tabs')">Таблица времён</div>
+  </div>
+  <div id="g-rules">
+    ${grammarRules.map((r, i) => `
+    <div class="grammar-rule">
+      <h3>${r.title}</h3>
+      <p class="grammar-note">${r.content}</p>
+      <div class="grammar-example">${r.ex}</div>
+      ${r.blanks ? `
+      <div style="margin-top:12px;padding:14px;background:var(--bg);border-radius:var(--r)">
+        <p style="font-size:13px;color:var(--muted);margin-bottom:10px">📝 Заполните пропуск правильной формой:</p>
+        <p style="font-size:15px">1. She <input class="fill-blank" id="blank1" placeholder="..."> to the gym every morning.</p>
+        <p style="font-size:15px;margin-top:8px">2. He <input class="fill-blank" id="blank2" placeholder="..."> English every day.</p>
+        <button class="btn btn-primary" style="margin-top:12px;font-size:12px" onclick="checkBlanks()">✓ Проверить ответы</button>
+      </div>` : ''}
+    </div>`).join('')}
+  </div>
+  <div id="g-exercises" style="display:none">
+    <div class="grammar-rule">
+      <h3>🎯 Упражнение: Выберите правильный вариант</h3>
+      ${[
+        ['I ___ watching TV when she called.', ['was','were','am','be'], 0],
+        ['They ___ to Paris twice.', ['have been','were','go','has been'], 0],
+        ['She ___ English for 5 years.', ['has studied','studies','studied','study'], 0],
+        ['By the time I arrived, he ___ already left.', ['has','had','have','was'], 1],
+      ].map(([q, opts, a], i) => `
+      <div style="margin-bottom:18px;padding:16px;background:var(--bg);border-radius:var(--r)">
+        <p style="font-size:14px;font-weight:600;margin-bottom:12px">${i+1}. ${q}</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          ${opts.map((o, j) => `<button class="btn btn-ghost" style="font-size:13px" onclick="checkGramOpt(this,${j===a})">${o}</button>`).join('')}
+        </div>
+      </div>`).join('')}
+    </div>
+  </div>
+  <div id="g-table" style="display:none">
+    <div class="grammar-rule">
+      <h3>📋 Таблица английских времён</h3>
+      <div style="overflow-x:auto">
+        <table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:10px">
+          <thead><tr style="background:var(--p);color:#fff">
+            <th style="padding:10px 12px;text-align:left;border-radius:8px 0 0 0">Время</th>
+            <th style="padding:10px 12px;text-align:left">Формула</th>
+            <th style="padding:10px 12px;text-align:left;border-radius:0 8px 0 0">Пример</th>
+          </tr></thead>
+          <tbody>${[
+            ['Present Simple','V / V+s/es','She works.'],
+            ['Present Continuous','am/is/are + V-ing','I am working.'],
+            ['Present Perfect','have/has + V3','They have worked.'],
+            ['Past Simple','V2 / V+ed','He worked.'],
+            ['Past Continuous','was/were + V-ing','She was working.'],
+            ['Past Perfect','had + V3','We had worked.'],
+            ['Future Simple','will + V','I will work.'],
+            ['Future Continuous','will be + V-ing','She will be working.'],
+          ].map(([t,f,e],i)=>`
+          <tr style="background:${i%2?'var(--bg)':'var(--card)'}">
+            <td style="padding:9px 12px;font-weight:600;color:var(--p)">${t}</td>
+            <td style="padding:9px 12px;font-family:monospace;color:var(--text)">${f}</td>
+            <td style="padding:9px 12px;font-style:italic;color:var(--muted)">${e}</td>
+          </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ─── VOCABULARY ───
+function renderVocab() {
+  return `
+  <div class="section-head"><div class="section-title">📖 Словарь</div></div>
+  <div class="tabs" id="vocab-tabs">
+    <div class="tab active" onclick="switchTab(this,'v-all','vocab-tabs')">Все слова</div>
+    <div class="tab" onclick="switchTab(this,'v-saved','vocab-tabs')">Сохранённые</div>
+    <div class="tab" onclick="switchTab(this,'v-practice','vocab-tabs')">Практика</div>
+  </div>
+  <div id="v-all" class="vocab-grid">
+    ${vocabData.map(v => `
+    <div class="vocab-card">
+      <div class="pos-chip">${v.pos}</div>
+      <div class="vocab-word">${v.word}</div>
+      <div class="vocab-pron">${v.pron}</div>
+      <div class="vocab-trans">${v.trans}</div>
+      <div class="vocab-example">${v.example}</div>
+      <div style="margin-top:10px;display:flex;gap:6px">
+        <button class="btn btn-ghost" style="font-size:11px;padding:4px 10px" onclick="bookmarkWord('${v.word}')">🔖 Сохранить</button>
+        <button class="btn btn-ghost" style="font-size:11px;padding:4px 10px" onclick="showToast('🔊 ${v.word}: ${v.pron}')">🔊 Звук</button>
+      </div>
+    </div>`).join('')}
+  </div>
+  <div id="v-saved" style="display:none">
+    <div style="padding:40px;text-align:center;color:var(--muted)">
+      <div style="font-size:50px;margin-bottom:14px">🔖</div>
+      <div style="font-size:16px;font-weight:600;margin-bottom:6px">Сохранённых слов: ${bookmarks.filter(b=>!b.startsWith('video-')).length}</div>
+      <div style="font-size:13px">${bookmarks.filter(b=>!b.startsWith('video-')).length > 0 ? bookmarks.filter(b=>!b.startsWith('video-')).join(', ') : 'Нажмите "Сохранить" на любом слове, чтобы добавить его сюда'}</div>
+    </div>
+  </div>
+  <div id="v-practice" style="display:none">
+    <div style="max-width:420px;margin:0 auto">
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:26px;text-align:center">
+        <div style="font-size:12px;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:1px">Что означает это слово?</div>
+        <div style="font-size:30px;font-weight:800;font-family:'Syne',sans-serif;color:var(--p);margin-bottom:20px">Achieve</div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          ${['Сохранять','Достигать','Помогать','Изучать'].map((o,i) => `<button class="btn btn-ghost" style="justify-content:flex-start;text-align:left" onclick="checkVocabAns(this,${i===1})">${['A','B','C','D'][i]}. ${o}</button>`).join('')}
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ─── VIDEO ───
+function renderVideo() {
+  return `
+  <div class="section-head"><div class="section-title">🎬 Видеоуроки</div></div>
+  <div class="video-player" onclick="playVideo()">
+    <div class="video-overlay" id="video-overlay">
+      <div class="play-btn-big" id="play-icon">▶</div>
+      <div class="video-title-overlay">Present Perfect Tense — Полный урок</div>
+    </div>
+    <div style="position:absolute;bottom:0;left:0;right:0;padding:12px 16px;background:linear-gradient(transparent,rgba(0,0,0,.7));display:none" id="video-controls">
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="color:#fff;font-size:12px;font-weight:600" id="vid-time">02:45</span>
+        <div style="flex:1;height:4px;background:rgba(255,255,255,.3);border-radius:4px;cursor:pointer" onclick="scrub(event)" id="progress-track">
+          <div style="height:100%;background:#fff;border-radius:4px;transition:width .2s" id="vid-prog" style="width:${videoProgress}%"></div>
+        </div>
+        <span style="color:#fff;font-size:12px">08:00</span>
+        <span style="color:#fff;font-size:18px;cursor:pointer" onclick="event.stopPropagation();showToast('📺 Полноэкранный режим')">⛶</span>
+      </div>
+    </div>
+  </div>
+  <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:18px;margin-bottom:16px">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px">
+      <div>
+        <div style="font-size:16px;font-weight:700;font-family:'Syne',sans-serif;margin-bottom:4px">Present Perfect Tense — Полный урок</div>
+        <div style="font-size:13px;color:var(--muted);display:flex;gap:16px;flex-wrap:wrap">
+          <span>⏱ 8 минут</span><span>📊 Pre-Intermediate</span><span>⚡ +60 XP</span><span>👁 1,234 просмотра</span>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-shrink:0">
+        <button class="btn btn-ghost" style="font-size:12px" onclick="bookmarkLesson()">🔖</button>
+        <button class="btn btn-primary" style="font-size:12px" onclick="showToast('📥 PDF скачан!')">📥 PDF</button>
+      </div>
+    </div>
+    <div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:4px"><span>Прогресс просмотра</span><span style="font-weight:700;color:var(--p)">${videoProgress}%</span></div>
+      <div class="prog-bar" style="height:8px"><div class="prog-fill" style="width:${videoProgress}%"></div></div>
+    </div>
+  </div>
+  <div class="section-head"><div class="section-title">📋 Список видеоуроков</div></div>
+  <div class="lesson-list">
+    ${[['Present Simple','✅ Просмотрено','done','✅'],['Present Continuous','▶ В процессе (35%)','todo','▶'],['Present Perfect','Не начат','lock','🔒'],['Past Simple','Не начат','lock','🔒'],['Past Continuous','Не начат','lock','🔒']].map(([t,s,state,ic])=>`
+    <div class="lesson-item" onclick="navigate('video')">
+      <div class="lesson-num" style="background:${state==='done'?'rgba(16,185,129,.12)':state==='todo'?'rgba(6,182,212,.1)':'var(--bg)'};color:${state==='done'?'#10b981':state==='todo'?'var(--s)':'var(--muted)'}">🎬</div>
+      <div class="lesson-info"><div class="lesson-title">${t}</div><div class="lesson-sub">${s}</div></div>
+      <div class="check-icon ${state}">${ic}</div>
+    </div>`).join('')}
+  </div>`;
+}
+
+// ─── FLASHCARDS ───
+function renderFlashcards() {
+  fcIndex = 0; fcFlipped = false;
+  return `
+  <div class="section-head"><div class="section-title">🃏 Флеш-карты</div></div>
+  <div style="text-align:center;margin-bottom:16px">
+    <span style="font-size:13px;color:var(--muted)" id="fc-counter">Карточка 1 из ${flashcards.length}</span>
+  </div>
+  <div class="flashcard-scene" onclick="flipCard()">
+    <div class="flashcard" id="flashcard">
+      <div class="card-face card-front">
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;opacity:.7;margin-bottom:12px" id="fc-pos"></div>
+        <div class="card-word" id="fc-word">Accomplish</div>
+        <div class="card-hint">Нажмите чтобы увидеть перевод</div>
+      </div>
+      <div class="card-face card-back">
+        <div class="card-trans" id="fc-trans">Достигать</div>
+        <div class="card-example" id="fc-example">She accomplished all her goals.</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:8px" id="fc-pron"></div>
+      </div>
+    </div>
+  </div>
+  <div class="fc-controls">
+    <button class="btn btn-ghost" onclick="prevFC()">← Назад</button>
+    <button class="btn btn-primary" onclick="flipCard()">🔄 Перевернуть</button>
+    <button class="btn btn-ghost" onclick="nextFC()">Далее →</button>
+  </div>
+  <div style="display:flex;justify-content:center;gap:12px;margin-top:8px">
+    <button class="btn" style="background:#fee2e2;color:#dc2626;border:none;font-size:13px;flex:1;max-width:160px;justify-content:center" onclick="nextFC()">✗ Не знаю</button>
+    <button class="btn" style="background:#dcfce7;color:#16a34a;border:none;font-size:13px;flex:1;max-width:160px;justify-content:center" onclick="nextFC()">✓ Знаю!</button>
+  </div>
+  <div style="margin-top:20px;background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:16px">
+    <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px">
+      <span style="color:var(--muted)">Прогресс набора</span>
+      <span id="fc-prog-text" style="font-weight:700;color:var(--p)">1/${flashcards.length}</span>
+    </div>
+    <div class="prog-bar"><div class="prog-fill" id="fc-prog" style="width:${Math.round(1/flashcards.length*100)}%"></div></div>
+  </div>`;
+}
+
+// ─── QUIZ ───
+function renderQuiz() {
+  quizAnswered = {}; quizScore = 0;
+  return `
+  <div class="section-head"><div class="section-title">🧩 Тест по английскому языку</div></div>
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:10px">
+    <span style="font-size:13px;color:var(--muted)">${quizData.length} вопросов • Оценка после завершения</span>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-ghost" style="font-size:12px" onclick="resetQuiz()">🔄 Сбросить</button>
+      <button class="btn btn-primary" style="font-size:12px" onclick="navigate('ai-chat')">🤖 Помощь ИИ</button>
+    </div>
+  </div>
+  ${quizData.map((q, i) => `
+  <div class="quiz-card" id="qcard-${i}">
+    <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:8px">Вопрос ${i+1} из ${quizData.length}</div>
+    <div class="quiz-q">${q.q}</div>
+    <div class="quiz-options">
+      ${q.opts.map((o, j) => `
+      <div class="quiz-opt" id="qopt-${i}-${j}" onclick="answerQuiz(${i},${j})">
+        <div class="opt-letter">${['A','B','C','D'][j]}</div>${o}
+      </div>`).join('')}
+    </div>
+    <div id="qexp-${i}" style="display:none;margin-top:12px;padding:12px 16px;background:rgba(16,185,129,.06);border-radius:var(--r);font-size:13px;color:var(--muted);border-left:3px solid #10b981">
+      💡 <strong>Объяснение:</strong> ${q.exp}
+    </div>
+  </div>`).join('')}
+  <button class="btn btn-primary" style="width:100%;padding:13px;justify-content:center;font-size:15px;margin-top:4px" onclick="submitQuiz()">🎯 Завершить тест</button>`;
+}
+
+// ─── ANALYTICS ───
+function renderAnalytics() {
+  return `
+  <div class="section-head"><div class="section-title">📈 Аналитика обучения</div></div>
+  <div class="stats-grid">
+    ${statCard('📅','18ч 30м','Время за неделю','↑ 12% к прошлой','green','rgba(13,123,131,.1)')}
+    ${statCard('✅','23','Завершено уроков','из 30 целей','green','rgba(20,184,166,.1)')}
+    ${statCard('💯','87%','Точность тестов','↑ 5% к прошлой','green','rgba(16,185,129,.1)')}
+    ${statCard('📝','340','Слов выучено','за последние 30 дней','green','rgba(139,92,246,.1)')}
+  </div>
+  <div class="chart-card">
+    <div class="section-head"><div class="section-title">📊 Активность за неделю (минуты)</div></div>
+    <div class="bar-chart" id="bar-chart">
+      ${[['Пн',45],['Вт',80],['Ср',60],['Чт',95],['Пт',55],['Сб',35],['Вс',70]].map(([d,v])=>`
+      <div class="bar-wrap">
+        <div class="bar-val" id="bv-${d}">${v}</div>
+        <div class="bar" id="bar-${d}" data-h="${v}" style="height:4px;background:linear-gradient(180deg,var(--p),var(--s))" title="${d}: ${v} мин"></div>
+        <div class="bar-label">${d}</div>
+      </div>`).join('')}
+    </div>
+  </div>
+  <div class="chart-card">
+    <div class="section-head"><div class="section-title">🎯 Прогресс по навыкам</div></div>
+    ${[['✏️ Грамматика',88,'#0d7b83'],['📖 Словарь',75,'#06b6d4'],['👂 Аудирование',62,'#14b8a6'],['🗣️ Говорение',58,'#8b5cf6'],['✍️ Письмо',70,'#f59e0b']].map(([skill,val,color])=>`
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:13px">
+      <div style="width:120px;font-size:13px;font-weight:500">${skill}</div>
+      <div class="prog-bar" style="flex:1"><div style="height:100%;border-radius:5px;background:${color};width:${val}%;transition:width .7s"></div></div>
+      <div style="font-size:13px;font-weight:700;color:${color};width:36px;text-align:right">${val}%</div>
+    </div>`).join('')}
+  </div>
+  <div class="chart-card">
+    <div class="section-head"><div class="section-title">📆 Активность по дням (последние 30 дней)</div></div>
+    <div style="display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-top:8px">
+      ${Array.from({length:30},(_,i)=>{const a=Math.random();return`<div title="День ${i+1}" style="height:20px;border-radius:4px;background:${a>.7?'var(--p)':a>.4?'rgba(13,123,131,.4)':a>.1?'rgba(13,123,131,.15)':'var(--border)'};cursor:default"></div>`}).join('')}
+    </div>
+    <div style="display:flex;gap:12px;margin-top:10px;font-size:11px;color:var(--muted)">
+      <span>Меньше</span>
+      <div style="display:flex;gap:4px;align-items:center">
+        ${['var(--border)','rgba(13,123,131,.15)','rgba(13,123,131,.4)','var(--p)'].map(c=>`<div style="width:12px;height:12px;border-radius:3px;background:${c}"></div>`).join('')}
+      </div>
+      <span>Больше</span>
+    </div>
+  </div>`;
+}
+
+// ─── LEADERBOARD ───
+function renderLeaderboard() {
+  return `
+  <div class="section-head"><div class="section-title">🏆 Рейтинг студентов</div></div>
+  <div class="tabs" id="lb-tabs">
+    <div class="tab active" onclick="switchTab(this,'lb-week','lb-tabs')">За неделю</div>
+    <div class="tab" onclick="switchTab(this,'lb-month','lb-tabs')">За месяц</div>
+    <div class="tab" onclick="switchTab(this,'lb-all-time','lb-tabs')">Всего</div>
+  </div>
+  <div id="lb-week" class="lb-list">
+    ${leaderboardData.map((p, i) => `
+    <div class="lb-item" style="${i<3?`border-color:${['#f59e0b','#94a3b8','#b45309'][i]}44`:''}">
+      <div class="lb-rank ${['rank1','rank2','rank3'][i]||''}">${['🥇','🥈','🥉'][i]||i+1}</div>
+      <div class="lb-avatar" style="background:${p.color}">${p.avatar}</div>
+      <div class="lb-info">
+        <div class="lb-name">${p.name}${i===2?' (Вы)':''}</div>
+        <div class="lb-level">${p.level}</div>
+      </div>
+      <div style="text-align:right">
+        <div class="lb-xp">${p.xp.toLocaleString()}</div>
+        <div style="font-size:11px;color:var(--muted)">XP за неделю</div>
+      </div>
+    </div>`).join('')}
+  </div>
+  <div id="lb-month" class="lb-list" style="display:none">
+    ${[...leaderboardData].sort((a,b)=>b.xp*4.1-a.xp*4.1).map((p,i)=>`
+    <div class="lb-item"><div class="lb-rank">${i+1}</div><div class="lb-avatar" style="background:${p.color}">${p.avatar}</div>
+    <div class="lb-info"><div class="lb-name">${p.name}</div><div class="lb-level">${p.level}</div></div>
+    <div class="lb-xp">${Math.round(p.xp*4.1).toLocaleString()}</div></div>`).join('')}
+  </div>
+  <div id="lb-all-time" class="lb-list" style="display:none">
+    ${[...leaderboardData].sort((a,b)=>b.xp*12-a.xp*12).map((p,i)=>`
+    <div class="lb-item"><div class="lb-rank">${['🥇','🥈','🥉'][i]||i+1}</div><div class="lb-avatar" style="background:${p.color}">${p.avatar}</div>
+    <div class="lb-info"><div class="lb-name">${p.name}</div><div class="lb-level">${p.level}</div></div>
+    <div class="lb-xp">${Math.round(p.xp*12).toLocaleString()}</div></div>`).join('')}
+  </div>`;
+}
+
+// ─── CERTIFICATES ───
+function renderCertificates() {
+  return `
+  <div class="section-head"><div class="section-title">🎓 Мои сертификаты</div></div>
+  <div class="cert-card">
+    <div class="cert-corner" style="top:-10px;left:-10px">🏆</div>
+    <div class="cert-corner" style="bottom:-10px;right:-10px">⭐</div>
+    <div style="font-size:13px;color:#92400e;font-weight:600;margin-bottom:6px;letter-spacing:1px">SHARAPAT ENGLISH PLATFORM</div>
+    <div class="cert-seal">🎓</div>
+    <div class="cert-title">СЕРТИФИКАТ ОБ ОКОНЧАНИИ</div>
+    <div style="font-size:13px;color:var(--muted);margin-top:8px">Настоящим подтверждается, что</div>
+    <div class="cert-name">Айгерим Касымбекова</div>
+    <div class="cert-level">успешно завершила курс «Beginner English» и достигла уровня Elementary на платформе Sharapat English</div>
+    <div style="margin:14px 0;font-size:12px;color:var(--muted)">Выдан: 15 апреля 2025 г. • ID: SE-2025-0412</div>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="showToast('📥 Сертификат скачан!')">📥 Скачать PDF</button>
+      <button class="btn btn-ghost" onclick="showToast('📤 Ссылка скопирована!')">📤 Поделиться</button>
+      <button class="btn btn-ghost" onclick="showToast('🖨 Подготовка к печати...')">🖨 Печать</button>
+    </div>
+  </div>
+  <div class="cert-card" style="opacity:.6">
+    <div class="cert-seal">📝</div>
+    <div class="cert-title">Elementary English</div>
+    <div style="font-size:14px;color:var(--muted);margin:8px 0">Завершите курс Elementary для получения сертификата</div>
+    <div style="max-width:240px;margin:0 auto">
+      <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span style="color:var(--muted)">Прогресс</span><span style="font-weight:700">12/18</span></div>
+      <div class="prog-bar"><div class="prog-fill" style="width:67%"></div></div>
+    </div>
+  </div>
+  <div class="cert-card" style="opacity:.4">
+    <div class="cert-seal">🌟</div>
+    <div class="cert-title">IELTS Ready</div>
+    <div style="font-size:14px;color:var(--muted);margin:8px 0">Требует подписки Премиум и уровня Intermediate+</div>
+    <div style="font-size:20px;margin-top:8px">🔒</div>
+  </div>`;
+}
+
+// ─── PROFILE ───
+function renderProfile() {
+  return `
+  <div class="profile-hero">
+    <div class="profile-avatar-big">А</div>
+    <div style="font-size:21px;font-weight:800;font-family:'Syne',sans-serif">Айгерим Касымбекова</div>
+    <div style="font-size:14px;opacity:.85;margin-top:3px">Pre-Intermediate • Алматы, Казахстан 🇰🇿</div>
+    <div style="font-size:13px;opacity:.7;margin-top:4px">На платформе с января 2025 г.</div>
+    <div class="badge-row">
+      <div class="badge">🔥 12-дневная серия</div>
+      <div class="badge">⚡ 2,450 XP</div>
+      <div class="badge">🎓 1 сертификат</div>
+      <div class="badge">📚 47 уроков</div>
+      <div class="badge">🏆 Топ 3</div>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap">
+      <button class="btn" style="background:rgba(255,255,255,.2);color:#fff;border:1.5px solid rgba(255,255,255,.4)" onclick="showToast('✏️ Редактирование профиля')">✏️ Редактировать</button>
+      <button class="btn" style="background:rgba(255,255,255,.2);color:#fff;border:1.5px solid rgba(255,255,255,.4)" onclick="showToast('📤 Профиль скопирован!')">📤 Поделиться</button>
+    </div>
+  </div>
+  <div class="stats-grid">
+    ${statCard('📅','47','Уроков пройдено','за всё время',null,'rgba(13,123,131,.1)')}
+    ${statCard('⏱','92ч','Время обучения','всего на платформе',null,'rgba(20,184,166,.1)')}
+    ${statCard('✅','87%','Точность','в тестах',null,'rgba(16,185,129,.1)')}
+    ${statCard('🏆','3-е','Место в рейтинге','за последний месяц',null,'rgba(245,158,11,.1)')}
+  </div>
+  <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:20px">
+    <div class="section-title" style="margin-bottom:16px">🏅 Достижения</div>
+    ${[
+      ['🔥','Серия 10 дней','Занимался(ась) 10 дней подряд','Получено','#10b981'],
+      ['⚡','XP Чемпион','Набрал(а) более 2000 XP','Получено','#10b981'],
+      ['📚','Любитель чтения','Прочитал(а) 20+ текстов','Получено','#10b981'],
+      ['🎓','Первый сертификат','Завершил(а) первый курс','Получено','#10b981'],
+      ['🏆','Топ 5 рейтинга','Вошёл(ла) в топ-5 участников','В процессе','var(--muted)'],
+      ['💎','Премиум студент','Оформить Премиум подписку','Заблокировано','var(--muted)'],
+    ].map(([ic,t,d,s,c])=>`
+    <div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)">
+      <div style="width:46px;height:46px;border-radius:13px;background:${s==='Получено'?'rgba(16,185,129,.1)':'var(--bg)'};display:flex;align-items:center;justify-content:center;font-size:23px">${ic}</div>
+      <div style="flex:1"><div style="font-size:14px;font-weight:600">${t}</div><div style="font-size:12px;color:var(--muted)">${d}</div></div>
+      <div style="font-size:12px;font-weight:600;color:${c}">${s}</div>
+    </div>`).join('')}
+  </div>`;
+}
+
+// ─── PAYMENT ───
+function renderPayment() {
+  return `
+  <div style="text-align:center;margin-bottom:28px">
+    <div style="font-size:24px;font-weight:800;font-family:'Syne',sans-serif;margin-bottom:8px">💎 Выберите план обучения</div>
+    <div style="font-size:14px;color:var(--muted)">Разблокируйте все функции и учитесь без ограничений</div>
+  </div>
+  <div class="plan-grid">
+    <div class="plan-card" onclick="showPayModal('Базовый')">
+      <div class="plan-name">Базовый</div>
+      <div class="plan-price">Бесплатно</div>
+      <div class="plan-period">навсегда</div>
+      <div class="plan-features">
+        ${['✓ 10 уроков бесплатно','✓ Базовые флеш-карты','✓ 2 теста в неделю','✗ ИИ-учитель','✗ IELTS подготовка','✗ Сертификаты PDF'].map(f=>`<div class="plan-feat ${f[0]==='✓'?'yes':''}">${f[0]==='✓'?'✅':'❌'} ${f.slice(2)}</div>`).join('')}
+      </div>
+      <button class="btn btn-ghost" style="width:100%;justify-content:center" onclick="event.stopPropagation()">Текущий план</button>
+    </div>
+    <div class="plan-card popular" onclick="showPayModal('Премиум')">
+      <div class="popular-badge">⭐ Самый популярный</div>
+      <div class="plan-name">Премиум</div>
+      <div class="plan-price">₸4,990</div>
+      <div class="plan-period">в месяц · отмена в любой момент</div>
+      <div class="plan-features">
+        ${['✓ Все 120+ уроков','✓ ИИ-учитель без лимитов','✓ IELTS подготовка','✓ Сертификаты PDF','✓ Офлайн режим','✓ Приоритетная поддержка'].map(f=>`<div class="plan-feat yes">✅ ${f.slice(2)}</div>`).join('')}
+      </div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="event.stopPropagation();showPayModal('Премиум')">Оформить подписку →</button>
+    </div>
+    <div class="plan-card" onclick="showPayModal('Ежегодный')">
+      <div class="plan-name">Ежегодный</div>
+      <div class="plan-price">₸39,900</div>
+      <div class="plan-period">в год · экономия 33%!</div>
+      <div class="plan-features">
+        ${['✓ Всё из Премиум','✓ Группы практики','✓ Живые вебинары','✓ Личный тьютор (1ч/мес)','✓ CV на английском','✓ VIP поддержка'].map(f=>`<div class="plan-feat yes">✅ ${f.slice(2)}</div>`).join('')}
+      </div>
+      <button class="btn" style="width:100%;background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;justify-content:center;border:none" onclick="event.stopPropagation();showPayModal('Ежегодный')">Лучшее предложение →</button>
+    </div>
+  </div>
+  <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:18px;text-align:center">
+    <div style="font-size:14px;color:var(--muted)">🔒 Безопасная оплата через Stripe • Отмена в любое время • Гарантия возврата 7 дней</div>
+    <div style="font-size:13px;color:var(--muted);margin-top:6px">💳 Принимаем: Visa, Mastercard, Kaspi Pay, Apple Pay</div>
+  </div>`;
+}
+
+// ─── SETTINGS ───
+function renderSettings() {
+  return `
+  <div class="section-head"><div class="section-title">⚙️ Настройки</div></div>
+  <div class="settings-section">
+    <div class="settings-section-title">🎨 Интерфейс</div>
+    ${settingRow('Тёмная тема','Переключить на тёмный режим интерфейса','darkmode')}
+    ${settingRow('Звуки интерфейса','Звуки кнопок, уведомлений и наград','sounds')}
+    ${settingRow('Анимации','Плавные переходы и эффекты движения','anim')}
+  </div>
+  <div class="settings-section">
+    <div class="settings-section-title">🔔 Уведомления</div>
+    ${settingRow('Push-уведомления','Ежедневные напоминания об обучении','notify')}
+    ${settingRow('Email дайджест','Еженедельный отчёт о прогрессе на email','email')}
+    ${settingRow('Уведомления достижений','Оповещения о новых наградах и сертификатах','achiev')}
+  </div>
+  <div class="settings-section">
+    <div class="settings-section-title">📱 Приложение</div>
+    ${settingRow('Офлайн режим','Загружать уроки для использования без интернета','offline')}
+    ${settingRow('Telegram уведомления','Получать напоминания в Telegram-боте','telegram')}
+  </div>
+  <div class="settings-section">
+    <div class="settings-section-title">🌐 Язык интерфейса</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;padding-top:4px">
+      ${['🇷🇺 Русский','🇰🇿 Казахский','🇺🇿 Узбекский','🇬🇧 English'].map((l,i)=>`<button class="btn ${i===0?'btn-primary':'btn-ghost'}" id="lang-btn-${i}" onclick="setLang(${i})">${l}</button>`).join('')}
+    </div>
+  </div>
+  <div class="settings-section">
+    <div class="settings-section-title">👤 Аккаунт</div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <button class="btn btn-ghost" style="justify-content:flex-start" onclick="showToast('✏️ Редактирование профиля')">✏️ Редактировать профиль</button>
+      <button class="btn btn-ghost" style="justify-content:flex-start" onclick="showToast('🔑 Ссылка для смены пароля отправлена')">🔑 Изменить пароль</button>
+      <button class="btn btn-ghost" style="justify-content:flex-start" onclick="showToast('📤 Данные экспортированы!')">📤 Экспорт данных</button>
+      <button class="btn btn-danger" style="justify-content:flex-start" onclick="confirmReset()">🗑 Сбросить весь прогресс</button>
+    </div>
+  </div>`;
+}
+
+function settingRow(label, sub, key) {
+  const on = toggleStates[key] || false;
+  return `<div class="setting-row">
+    <div>
+      <div class="setting-label">${label}</div>
+      <div class="setting-sub">${sub}</div>
+    </div>
+    <div class="toggle ${on?'on':''}" id="tog-${key}" onclick="toggleSetting('${key}')"></div>
+  </div>`;
+}
+
+// ─── SEARCH ───
+function renderSearchResults() {
+  const q = document.getElementById('search-input')?.value || '';
+  const results = [
+    ['📚','Present Perfect Tense','Грамматика • Pre-Intermediate • 15 мин','lessons'],
+    ['📖','Business Vocabulary','Словарь • Elementary • 20 слов','vocabulary'],
+    ['🎬','Видеоурок: Past Simple','Видеоуроки • Beginner • 8 мин','video'],
+    ['🃏','Флеш-карты: IELTS Vocab','Флеш-карты • Advanced • 30 карточек','flashcards'],
+    ['🧩','Тест: Present Simple','Тесты • Beginner • 10 вопросов','quiz'],
+    ['✏️','Условные предложения','Грамматика • Intermediate • 20 мин','grammar'],
+  ].filter(r => q.length < 2 || r[1].toLowerCase().includes(q.toLowerCase()) || r[2].toLowerCase().includes(q.toLowerCase()));
+  return `
+  <div class="section-head"><div class="section-title">🔍 Результаты поиска: "${q}"</div></div>
+  ${results.length ? `<div class="search-results">${results.map(([ic,t,sub,p])=>`
+  <div class="search-result" onclick="navigate('${p}')">
+    <div style="font-size:26px;flex-shrink:0">${ic}</div>
+    <div style="flex:1;min-width:0">
+      <div style="font-size:14px;font-weight:600">${t}</div>
+      <div style="font-size:12px;color:var(--muted)">${sub}</div>
+    </div>
+    <div style="color:var(--p);font-size:18px;flex-shrink:0">→</div>
+  </div>`).join('')}</div>` : `<div style="text-align:center;padding:60px 20px;color:var(--muted)"><div style="font-size:48px;margin-bottom:12px">🔍</div><div style="font-size:16px">Ничего не найдено</div><div style="font-size:13px;margin-top:6px">Попробуйте другой запрос</div></div>`}`;
+}
+
+// ─── INTERACTIVITY ───
+function toggleDark() {
+  isDark = !isDark;
+  document.body.classList.toggle('dark', isDark);
+  document.getElementById('dark-btn').textContent = isDark ? '☀️' : '🌙';
+  toggleStates.darkmode = isDark;
+  const tog = document.getElementById('tog-darkmode');
+  if (tog) tog.classList.toggle('on', isDark);
+  showToast(isDark ? '🌙 Тёмная тема включена' : '☀️ Светлая тема включена');
+}
+
+function switchTab(el, targetId, tabsContainerId) {
+  // Deactivate all tabs in the same container
+  const container = el.parentElement;
+  container.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  // Hide all sibling divs with IDs that are tab targets, show the target
+  let sib = container.nextElementSibling;
+  while (sib) {
+    if (sib.id && sib.id !== '') {
+      if (sib.id === targetId) {
+        sib.style.display = sib.classList.contains('vocab-grid') ? 'grid' : 'flex';
+        if (sib.classList.contains('lesson-list') || sib.classList.contains('lb-list')) {
+          sib.style.flexDirection = 'column';
+        }
+      } else {
+        sib.style.display = 'none';
+      }
+    }
+    sib = sib.nextElementSibling;
+  }
+}
+
+function openLesson(n) {
+  showToast(`📚 Открываем урок ${n}...`);
+  setTimeout(() => navigate('grammar'), 700);
+}
+
+function bookmarkLesson() {
+  bookmarks.push('lesson-' + Date.now());
+  localStorage.setItem('se_bookmarks', JSON.stringify(bookmarks));
+  showToast('🔖 Урок сохранён в закладки!');
+}
+
+function bookmarkWord(word) {
+  if (!bookmarks.includes(word)) {
+    bookmarks.push(word);
+    localStorage.setItem('se_bookmarks', JSON.stringify(bookmarks));
+    showToast(`🔖 "${word}" добавлено в сохранённые!`);
+  } else {
+    showToast(`📖 "${word}" уже в сохранённых`);
+  }
+}
+
+// Flashcard functions
+function flipCard() {
+  fcFlipped = !fcFlipped;
+  const fc = document.getElementById('flashcard');
+  if (fc) fc.classList.toggle('flipped', fcFlipped);
+}
+
+function updateFC() {
+  const fc = flashcards[fcIndex];
+  if (!fc) return;
+  const word = document.getElementById('fc-word');
+  const trans = document.getElementById('fc-trans');
+  const example = document.getElementById('fc-example');
+  const counter = document.getElementById('fc-counter');
+  const prog = document.getElementById('fc-prog');
+  const progTxt = document.getElementById('fc-prog-text');
+  const pos = document.getElementById('fc-pos');
+  const pron = document.getElementById('fc-pron');
+  if (word) word.textContent = fc.word;
+  if (trans) trans.textContent = fc.trans;
+  if (example) example.textContent = fc.example;
+  if (counter) counter.textContent = `Карточка ${fcIndex+1} из ${flashcards.length}`;
+  if (prog) prog.style.width = Math.round((fcIndex+1)/flashcards.length*100) + '%';
+  if (progTxt) progTxt.textContent = `${fcIndex+1}/${flashcards.length}`;
+  if (pos) pos.textContent = fc.pos;
+  if (pron) pron.textContent = fc.pron;
+}
+
+function nextFC() {
+  fcFlipped = false;
+  const fc = document.getElementById('flashcard');
+  if (fc) fc.classList.remove('flipped');
+  fcIndex = (fcIndex + 1) % flashcards.length;
+  if (fcIndex === 0) showToast('🎉 Вы просмотрели все карточки! +20 XP');
+  setTimeout(updateFC, 150);
+}
+
+function prevFC() {
+  fcFlipped = false;
+  const fc = document.getElementById('flashcard');
+  if (fc) fc.classList.remove('flipped');
+  fcIndex = (fcIndex - 1 + flashcards.length) % flashcards.length;
+  setTimeout(updateFC, 150);
+}
+
+// Quiz functions
+function answerQuiz(qi, oi) {
+  if (quizAnswered[qi]) return;
+  quizAnswered[qi] = true;
+  const q = quizData[qi];
+  const opts = document.querySelectorAll(`#qcard-${qi} .quiz-opt`);
+  opts.forEach(el => el.style.pointerEvents = 'none');
+  const chosen = document.getElementById(`qopt-${qi}-${oi}`);
+  const correct = document.getElementById(`qopt-${qi}-${q.correct}`);
+  if (oi === q.correct) {
+    chosen.classList.add('correct');
+    quizScore++;
+    showToast('✅ Правильно! +10 XP');
+  } else {
+    chosen.classList.add('wrong');
+    correct.classList.add('correct');
+    showToast('❌ Неправильно. Читайте объяснение ниже');
+  }
+  const exp = document.getElementById(`qexp-${qi}`);
+  if (exp) exp.style.display = 'block';
+}
+
+function resetQuiz() {
+  quizAnswered = {}; quizScore = 0;
+  render();
+}
+
+function submitQuiz() {
+  const answered = Object.keys(quizAnswered).length;
+  const total = quizData.length;
+  showModal(`
+    <div style="text-align:center">
+      <div style="font-size:56px;margin-bottom:14px">${quizScore >= total * 0.8 ? '🏆' : quizScore >= total * 0.5 ? '👍' : '📚'}</div>
+      <div style="font-size:20px;font-weight:800;font-family:'Syne',sans-serif;margin-bottom:8px">Тест завершён!</div>
+      <div style="font-size:36px;font-weight:800;color:var(--p);font-family:'Syne',sans-serif">${quizScore}/${total}</div>
+      <div style="font-size:14px;color:var(--muted);margin:8px 0 20px">Правильных ответов • ${Math.round(quizScore/total*100)}%</div>
+      <div style="font-size:14px;margin-bottom:20px">${quizScore >= total * 0.8 ? '🎉 Отличный результат! Вы справились!' : quizScore >= total * 0.5 ? '👍 Хороший результат! Продолжайте практиковаться.' : '📚 Повторите материал и попробуйте снова.'}</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+        <button class="btn btn-primary" onclick="resetQuiz();closeModal()">🔄 Пройти снова</button>
+        <button class="btn btn-ghost" onclick="navigate('grammar');closeModal()">📚 Изучить правила</button>
+        <button class="btn btn-ghost" onclick="closeModal()">Закрыть</button>
+      </div>
+    </div>`);
+}
+
+// Grammar checks
+function checkBlanks() {
+  const v1 = (document.getElementById('blank1')?.value || '').toLowerCase().trim();
+  const v2 = (document.getElementById('blank2')?.value || '').toLowerCase().trim();
+  const ok1 = v1 === 'goes';
+  const ok2 = v2 === 'studies' || v2 === 'learns';
+  if (ok1 && ok2) showToast('✅ Оба ответа правильные! Молодец!');
+  else if (ok1) showToast('✅ Первый верно! Подсказка 2: studies/learns');
+  else if (ok2) showToast('✅ Второй верно! Подсказка 1: goes');
+  else showToast('❌ Подсказки: 1) goes  2) studies');
+}
+
+function checkGramOpt(btn, correct) {
+  btn.parentElement.querySelectorAll('button').forEach(b => {
+    b.style.pointerEvents = 'none';
+    b.classList.remove('btn-primary');
+    b.classList.add('btn-ghost');
+  });
+  if (correct) {
+    btn.style.background = 'rgba(16,185,129,.15)';
+    btn.style.color = '#065f46';
+    btn.style.borderColor = '#10b981';
+    showToast('✅ Правильно! +5 XP');
+  } else {
+    btn.style.background = 'rgba(239,68,68,.1)';
+    btn.style.color = '#991b1b';
+    btn.style.borderColor = '#ef4444';
+    showToast('❌ Неверно — попробуйте ещё раз');
+  }
+}
+
+function checkVocabAns(btn, correct) {
+  btn.parentElement.querySelectorAll('button').forEach(b => b.style.pointerEvents = 'none');
+  if (correct) {
+    btn.style.background = 'rgba(16,185,129,.15)';
+    btn.style.borderColor = '#10b981';
+    btn.style.color = '#065f46';
+    showToast('✅ Правильно! "Achieve" = достигать');
+  } else {
+    btn.style.background = 'rgba(239,68,68,.1)';
+    btn.style.borderColor = '#ef4444';
+    btn.style.color = '#991b1b';
+    showToast('❌ Правильный ответ: "Достигать"');
+  }
+}
+
+// Analytics bars animation
+function animBars() {
+  const maxH = 95;
+  document.querySelectorAll('.bar').forEach(b => {
+    const h = parseInt(b.dataset.h);
+    b.style.height = Math.round(h / maxH * 100) + 'px';
+  });
+}
+
+// Video
+function playVideo() {
+  videoPlaying = !videoPlaying;
+  const ov = document.getElementById('video-overlay');
+  const pi = document.getElementById('play-icon');
+  const ctrl = document.getElementById('video-controls');
+  if (ov) ov.style.opacity = videoPlaying ? '0' : '1';
+  if (pi) pi.textContent = videoPlaying ? '⏸' : '▶';
+  if (ctrl) ctrl.style.display = videoPlaying ? 'block' : 'none';
+  showToast(videoPlaying ? '▶ Воспроизведение' : '⏸ Пауза');
+}
+
+function scrub(e) {
+  const bar = e.currentTarget;
+  const rect = bar.getBoundingClientRect();
+  const p = Math.max(0, Math.min(100, Math.round((e.clientX - rect.left) / rect.width * 100)));
+  const prog = document.getElementById('vid-prog');
+  if (prog) prog.style.width = p + '%';
+  const mins = Math.floor(p * 8 / 100);
+  const secs = Math.round((p * 8 / 100 - mins) * 60);
+  const time = document.getElementById('vid-time');
+  if (time) time.textContent = `0${mins}:${secs < 10 ? '0' : ''}${secs}`;
+  videoProgress = p;
+}
+
+// Settings
+function toggleSetting(key) {
+  toggleStates[key] = !toggleStates[key];
+  const tog = document.getElementById('tog-' + key);
+  if (tog) tog.classList.toggle('on', toggleStates[key]);
+  if (key === 'darkmode') {
+    isDark = toggleStates[key];
+    document.body.classList.toggle('dark', isDark);
+    document.getElementById('dark-btn').textContent = isDark ? '☀️' : '🌙';
+  }
+  showToast(toggleStates[key] ? '✅ Включено' : '⭕ Выключено');
+}
+
+function setLang(idx) {
+  for (let i = 0; i < 4; i++) {
+    const b = document.getElementById('lang-btn-' + i);
+    if (b) { b.className = i === idx ? 'btn btn-primary' : 'btn btn-ghost'; }
+  }
+  const langs = ['Русский','Казахский','Узбекский','English'];
+  showToast(`🌐 Язык изменён на "${langs[idx]}"`);
+}
+
+function confirmReset() {
+  showModal(`
+    <div style="text-align:center">
+      <div style="font-size:48px;margin-bottom:12px">⚠️</div>
+      <div style="font-size:18px;font-weight:700;margin-bottom:8px">Сбросить прогресс?</div>
+      <div style="font-size:14px;color:var(--muted);margin-bottom:20px">Это действие необратимо. Весь прогресс, XP и закладки будут удалены.</div>
+      <div style="display:flex;gap:10px;justify-content:center">
+        <button class="btn btn-danger" onclick="doReset();closeModal()">Да, сбросить</button>
+        <button class="btn btn-ghost" onclick="closeModal()">Отмена</button>
+      </div>
+    </div>`);
+}
+
+function doReset() {
+  bookmarks = []; notes = [];
+  localStorage.removeItem('se_bookmarks');
+  localStorage.removeItem('se_notes');
+  showToast('🗑 Прогресс сброшен');
+}
+
+// Search
+function handleSearch(v) {
+  if (v.length > 1) {
+    currentPage = 'search';
+    const c = document.getElementById('content');
+    c.innerHTML = renderSearchResults();
+  } else if (v.length === 0 && currentPage === 'search') {
+    navigate('dashboard');
+  }
+}
+
+function clearSearch() {
+  setTimeout(() => {
+    const v = document.getElementById('search-input')?.value;
+    if (!v && currentPage === 'search') navigate('dashboard');
+  }, 300);
+}
+
+// Modal
+function showModal(html) {
+  document.getElementById('modal-content').innerHTML = html;
+  document.getElementById('modal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+}
+
+function closeModalOutside(e) {
+  if (e.target === document.getElementById('modal')) closeModal();
+}
+
+// Premium modal
+function showPremiumModal() {
+  showModal(`
+    <div style="text-align:center">
+      <div style="font-size:52px;margin-bottom:14px">💎</div>
+      <div style="font-size:20px;font-weight:800;font-family:'Syne',sans-serif;margin-bottom:6px">Перейти на Премиум</div>
+      <div style="font-size:14px;color:var(--muted);margin-bottom:20px">Разблокируйте всё — 120+ уроков, ИИ-учитель, сертификаты</div>
+      <div style="text-align:left;margin-bottom:20px;display:flex;flex-direction:column;gap:8px">
+        ${['✅ Все 120+ уроков без ограничений','✅ ИИ-учитель 24/7','✅ Полная подготовка к IELTS','✅ Сертификаты PDF','✅ Офлайн режим','✅ Приоритетная поддержка'].map(f=>`<div style="font-size:14px">${f}</div>`).join('')}
+      </div>
+      <button class="btn btn-primary" style="width:100%;padding:13px;justify-content:center;font-size:15px" onclick="navigate('payment');closeModal()">Выбрать план подписки →</button>
+      <button class="btn btn-ghost" style="width:100%;margin-top:10px;justify-content:center" onclick="closeModal()">Позже</button>
+    </div>`);
+}
+
+function showPayModal(plan) {
+  const prices = { 'Базовый':'Бесплатно', 'Премиум':'₸4,990/мес', 'Ежегодный':'₸39,900/год' };
+  showModal(`
+    <div style="text-align:center">
+      <div style="font-size:22px;font-weight:800;font-family:'Syne',sans-serif;margin-bottom:6px">💳 Оформить план "${plan}"</div>
+      <div style="font-size:28px;font-weight:800;color:var(--p);font-family:'Syne',sans-serif;margin:10px 0">${prices[plan]}</div>
+      <div style="background:var(--bg);border-radius:var(--r);padding:14px;margin-bottom:16px;text-align:left">
+        <div style="font-size:13px;color:var(--muted)">🔒 Оплата безопасно обрабатывается через Stripe. Ваши данные защищены протоколом SSL.</div>
+      </div>
+      <button class="btn btn-primary" style="width:100%;padding:13px;justify-content:center" onclick="showToast('💳 Переход к оплате через Stripe...');closeModal()">Продолжить оплату →</button>
+      <button class="btn btn-ghost" style="width:100%;margin-top:10px;justify-content:center" onclick="closeModal()">Отмена</button>
+    </div>`);
+}
+
+// Notifications
+function showNotif() {
+  showModal(`
+    <div>
+      <div style="font-size:18px;font-weight:700;font-family:'Syne',sans-serif;margin-bottom:16px">🔔 Уведомления</div>
+      ${[['🔥','Серия под угрозой!','Не забудьте заниматься сегодня','2 ч. назад'],['🏆','Новое достижение!','Вы набрали 2000 XP','Вчера'],['📚','Новый урок доступен','Present Perfect — углублённый курс','2 дня назад']].map(([ic,t,d,time])=>`
+      <div style="display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)">
+        <div style="font-size:24px">${ic}</div>
+        <div style="flex:1"><div style="font-size:14px;font-weight:600">${t}</div><div style="font-size:12px;color:var(--muted)">${d}</div></div>
+        <div style="font-size:11px;color:var(--muted);flex-shrink:0">${time}</div>
+      </div>`).join('')}
+      <button class="btn btn-ghost" style="width:100%;margin-top:14px;justify-content:center" onclick="closeModal()">Закрыть</button>
+    </div>`);
+}
+
+// Toast
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  const icon = document.getElementById('toast-icon');
+  const txt = document.getElementById('toast-msg');
+  // Find first emoji (simple approach)
+  const match = msg.match(/^(\p{Emoji})\s*/u);
+  if (match) {
+    icon.textContent = match[1];
+    txt.textContent = msg.slice(match[0].length);
+  } else {
+    icon.textContent = '💬';
+    txt.textContent = msg;
+  }
+  t.classList.add('show');
+  clearTimeout(t._timeout);
+  t._timeout = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// Sidebar toggle (mobile)
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+}
+
+// Responsive: show menu button on mobile
+function checkMobile() {
+  const menuBtn = document.getElementById('menu-btn');
+  if (menuBtn) {
+    menuBtn.style.display = window.innerWidth <= 768 ? 'flex' : 'none';
+  }
+}
+
+window.addEventListener('resize', checkMobile);
+checkMobile();
+
+// ─── INIT ───
+render();
+</script>
+</body>
+</html>
